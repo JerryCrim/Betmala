@@ -4,738 +4,1726 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Betmart - Paris Sportifs</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+/* ===================== RESET & VARS ===================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-dark:#0d1117;--bg-card:#161b22;--bg-panel:#1a2030;--bg-hover:#1e2738;
+  --yellow:#f5c518;--green:#22c55e;--red:#ef4444;--blue:#3b82f6;--orange:#f97316;--purple:#a78bfa;
+  --t1:#e8eaf0;--t2:#8b9ab0;--t3:#4a5568;
+  --border:#2a3345;
+  --fw: 'Exo 2',sans-serif; --fd:'Rajdhani',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fw);background:var(--bg-dark);color:var(--t1);font-size:13px;min-height:100vh}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg-dark)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:var(--fw)}
+input,select{font-family:var(--fw);outline:none}
+
+/* ===================== TOP NAV ===================== */
+.topnav{display:flex;align-items:center;gap:16px;background:#070b11;border-bottom:1px solid var(--border);padding:0 16px;height:52px;position:sticky;top:0;z-index:200}
+.logo{display:flex;align-items:center;gap:6px;font-family:var(--fd);font-size:22px;font-weight:700;flex-shrink:0}
+.logo span{color:var(--yellow)}
+.nav-links{display:flex;gap:2px}
+.nav-link{font-family:var(--fd);font-size:14px;font-weight:600;color:var(--t2);padding:6px 12px;border-radius:4px;transition:.2s}
+.nav-link:hover,.nav-link.active{color:var(--t1);background:var(--bg-hover)}
+.nav-link.vip{color:var(--yellow)}
+.navsearch{flex:1;max-width:200px;position:relative}
+.navsearch input{width:100%;background:var(--bg-panel);border:1px solid var(--border);border-radius:20px;padding:6px 30px 6px 12px;color:var(--t1);font-size:12px;transition:.2s}
+.navsearch input:focus{border-color:var(--yellow)}
+.navsearch .si{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--t2)}
+.nav-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.btn-login{background:transparent;border:1px solid var(--border);color:var(--t1);padding:6px 18px;border-radius:4px;font-family:var(--fd);font-weight:600;font-size:13px;transition:.2s}
+.btn-login:hover{border-color:var(--yellow);color:var(--yellow)}
+.btn-signup{background:var(--yellow);border:none;color:#000;padding:6px 18px;border-radius:4px;font-family:var(--fd);font-weight:700;font-size:13px;transition:.2s}
+.btn-signup:hover{background:#ffd700}
+.user-nav{display:none;align-items:center;gap:10px}
+.user-balance{background:var(--bg-panel);border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-family:var(--fd);font-size:14px;font-weight:700;color:var(--yellow)}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--yellow),var(--orange));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#000;cursor:pointer}
+.btn-deposit{background:var(--green);border:none;color:#fff;padding:6px 14px;border-radius:4px;font-family:var(--fd);font-weight:700;font-size:13px}
+.btn-deposit:hover{background:#16a34a}
+.btn-logout{background:transparent;border:1px solid var(--border);color:var(--t2);padding:5px 10px;border-radius:4px;font-size:11px}
+.btn-logout:hover{border-color:var(--red);color:var(--red)}
+
+/* sport icons bar */
+.sport-bar{display:flex;gap:2px;background:#070b11;border-bottom:1px solid var(--border);padding:5px 16px;overflow-x:auto}
+.sib{background:transparent;border:none;color:var(--t2);font-size:18px;padding:4px 9px;border-radius:4px;transition:.15s;flex-shrink:0}
+.sib:hover,.sib.active{background:var(--bg-hover);color:var(--t1)}
+
+/* ===================== LAYOUT ===================== */
+.layout{display:grid;grid-template-columns:200px 1fr 285px;min-height:calc(100vh - 84px)}
+
+/* ===================== LEFT SIDEBAR ===================== */
+.sidebar-l{background:var(--bg-card);border-right:1px solid var(--border);overflow-y:auto;padding:10px 0}
+.sb-title{font-family:var(--fd);font-size:10px;font-weight:700;color:var(--t3);letter-spacing:1.5px;padding:0 14px 5px;text-transform:uppercase}
+.sb-sec{padding:6px 0;border-bottom:1px solid var(--border)}
+.sb-item{display:flex;align-items:center;gap:7px;padding:6px 14px;color:var(--t2);transition:.15s;font-size:12.5px;font-weight:500}
+.sb-item:hover,.sb-item.active{background:var(--bg-hover);color:var(--t1)}
+.sb-item.active{border-left:2px solid var(--yellow);padding-left:12px}
+.sb-item .arr{margin-left:auto;color:var(--t3);font-size:13px}
+.badge-new{font-size:8px;background:var(--green);color:#000;padding:1px 5px;border-radius:3px;font-weight:700;margin-left:auto}
+.sb-payment{padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn-crypto{background:transparent;border:1px solid var(--border);color:var(--t2);padding:4px 10px;border-radius:4px;font-size:11px;width:100%;margin-top:4px;transition:.2s}
+.btn-crypto:hover{border-color:var(--yellow);color:var(--yellow)}
+
+/* ===================== MAIN ===================== */
+.main{overflow-y:auto}
+
+/* hero */
+.hero{position:relative;height:195px;background:linear-gradient(135deg,#0d2340,#0a3d62 40%,#1a1a2e);overflow:hidden;display:flex;align-items:center;transition:background 1s}
+.hero-ov{position:absolute;inset:0;background:radial-gradient(circle at 70% 50%,rgba(255,200,0,.07),transparent 60%)}
+.hero-c{position:relative;z-index:2;padding:18px 28px}
+.hero-pct{font-family:var(--fd);font-size:40px;font-weight:700;color:var(--yellow);line-height:1;text-shadow:0 0 20px rgba(245,197,24,.4)}
+.hero-title{font-family:var(--fd);font-size:21px;font-weight:700;letter-spacing:2px;margin-top:3px}
+.hero-sub{color:var(--t2);font-size:11px;margin:3px 0 10px}
+.btn-bonus{background:var(--green);border:none;color:#fff;padding:7px 22px;border-radius:6px;font-family:var(--fd);font-weight:700;font-size:14px;letter-spacing:.5px;box-shadow:0 4px 15px rgba(34,197,94,.3);transition:.2s}
+.btn-bonus:hover{background:#16a34a;transform:translateY(-1px)}
+.hero-dots{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);display:flex;gap:5px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--t3);cursor:pointer}
+.dot.active{background:var(--yellow)}
+
+/* section */
+.sec{padding:14px 14px 8px;border-bottom:1px solid var(--border)}
+.sec-hdr{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sec-title{font-family:var(--fd);font-size:16px;font-weight:700;letter-spacing:.5px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.5s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}50%{box-shadow:0 0 0 6px rgba(239,68,68,0)}}
+
+/* tabs */
+.tabs{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:10px}
+.tab{background:var(--bg-panel);border:1px solid var(--border);color:var(--t2);padding:5px 11px;border-radius:4px;font-size:11.5px;font-weight:500;transition:.15s;white-space:nowrap}
+.tab:hover{border-color:var(--yellow);color:var(--t1)}
+.tab.active{background:var(--yellow);border-color:var(--yellow);color:#000;font-weight:700}
+
+/* match cards */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mcard{background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:.2s;cursor:pointer}
+.mcard:hover{border-color:#3a4a6a;transform:translateY(-1px)}
+.mcard.live{border-left:2px solid var(--red)}
+.mcard-hdr{display:flex;align-items:center;gap:5px;padding:6px 9px 5px;background:rgba(255,255,255,.02);border-bottom:1px solid var(--border)}
+.m-league{font-size:10px;color:var(--t2);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-time{font-size:10px;color:var(--t2);white-space:nowrap}
+.m-time.live{color:var(--red)}
+.m-num{font-size:10px;color:var(--t3);border:1px solid var(--border);border-radius:3px;padding:0 4px}
+.mteams{display:flex;align-items:center;padding:9px;gap:7px}
+.team{display:flex;flex-direction:column;align-items:center;flex:1;gap:3px}
+.tlogo{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.tname{font-size:10px;color:var(--t2);text-align:center;line-height:1.2}
+.vsbox{display:flex;flex-direction:column;align-items:center;flex-shrink:0;gap:3px}
+.vstxt{font-family:var(--fd);font-size:11px;font-weight:700;color:var(--t3);background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:1px 5px}
+.half{font-size:9px;color:var(--green);background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);border-radius:3px;padding:1px 5px;white-space:nowrap}
+.lscore{font-family:var(--fd);font-size:22px;font-weight:700;line-height:1}
+.modds{display:flex;gap:3px;padding:0 7px 7px}
+.obb{flex:1;background:var(--bg-card);border:1px solid var(--border);color:var(--t2);padding:6px 4px;border-radius:4px;font-size:10px;display:flex;justify-content:space-between;align-items:center;gap:3px;transition:.15s;white-space:nowrap;overflow:hidden}
+.obb:hover{border-color:var(--yellow);background:rgba(245,197,24,.07)}
+.obb.sel{background:rgba(245,197,24,.15);border-color:var(--yellow);color:var(--yellow)}
+.ov{font-family:var(--fd);font-weight:700;font-size:12px;color:var(--yellow)}
+
+/* upcoming */
+.up-sec{padding:10px 14px;border-bottom:1px solid var(--border)}
+.upgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.upcard{background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:10px}
+.up-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.lbadge{font-size:10px;font-weight:600;padding:2px 6px;border-radius:3px}
+.lbadge.nfl{background:rgba(59,130,246,.2);color:#60a5fa}
+.lbadge.epl{background:rgba(34,197,94,.15);color:var(--green)}
+.up-time{font-size:10px;color:var(--t3)}
+.upteams{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.upteam{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--t2);text-align:center;width:42%}
+.ulogo{width:36px;height:36px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px}
+.upvs{font-family:var(--fd);font-weight:700;color:var(--t3);font-size:13px}
+.uodds{display:flex;gap:5px}
+.uobb{flex:1;background:var(--bg-card);border:1px solid var(--border);color:var(--t2);padding:5px;border-radius:4px;font-size:10px;display:flex;justify-content:space-between;transition:.15s}
+.uobb span{font-family:var(--fd);font-weight:700;color:var(--yellow)}
+.uobb:hover{border-color:var(--yellow)}
+
+/* bottom grid */
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}
+.bcard{background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:11px;display:flex;flex-direction:column;gap:7px}
+.bcard-hdr{font-family:var(--fd);font-size:14px;font-weight:700;display:flex;align-items:center;gap:5px}
+.bcard-hdr.fire{color:var(--orange)}
+.bcard-hdr.green{color:var(--green)}
+/* countdown */
+.cdown{text-align:center}
+.cdlabel{font-size:9px;color:var(--t3);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;display:block}
+.cdtimer{display:flex;justify-content:center;align-items:center;gap:3px}
+.cdblock{display:flex;flex-direction:column;align-items:center}
+.cdblock span{font-family:var(--fd);font-size:22px;font-weight:700;background:var(--bg-card);border:1px solid var(--border);border-radius:4px;width:34px;text-align:center;line-height:1.3}
+.cdblock small{font-size:8px;color:var(--t3);text-transform:uppercase;margin-top:1px}
+.cdsep{font-family:var(--fd);font-size:18px;color:var(--t3);margin-bottom:12px}
+.bmatch{display:flex;justify-content:space-between;font-size:10px;color:var(--t2)}
+.bmteams{display:flex;align-items:center;justify-content:space-between;padding:3px 0}
+.bteam{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--t2);text-align:center}
+.tlogosm{width:26px;height:26px;object-fit:contain}
+.vs-sm{font-family:var(--fd);font-weight:700;color:var(--t3);font-size:12px}
+.bodds{display:flex;gap:4px}
+.bodb{flex:1;background:var(--bg-card);border:1px solid var(--border);color:var(--t2);padding:5px;border-radius:4px;font-family:var(--fd);font-size:14px;font-weight:700;transition:.15s}
+.bodb:hover,.bodb.active{background:rgba(245,197,24,.15);border-color:var(--yellow);color:var(--yellow)}
+.stake-row{display:flex;gap:3px;flex-wrap:wrap}
+.sk{flex:1;background:var(--bg-card);border:1px solid var(--border);color:var(--t2);padding:5px 3px;border-radius:4px;font-size:10px;transition:.15s;white-space:nowrap}
+.sk:hover{border-color:var(--green);color:var(--green)}
+.pbet-btn{background:var(--green);border:none;color:#fff;padding:9px;border-radius:6px;font-family:var(--fd);font-weight:700;font-size:14px;letter-spacing:.5px;transition:.2s}
+.pbet-btn:hover{background:#16a34a}
+.golink{color:var(--t2);font-size:11px;text-align:center;display:block;padding-top:1px;transition:.2s}
+.golink:hover{color:var(--yellow)}
+/* combo */
+.combos{display:flex;flex-direction:column;gap:6px}
+.ci-item{display:flex;align-items:center;justify-content:space-between;background:var(--bg-card);border:1px solid var(--border);border-radius:5px;padding:6px 8px}
+.ci-teams{display:flex;flex-direction:column;gap:1px}
+.ci-team{font-size:11px;color:var(--t1);font-weight:500}
+.ci-match{font-size:9px;color:var(--t3)}
+.ci-odd{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--yellow)}
+.combo-boost{font-size:10px;color:var(--orange);background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.3);border-radius:3px;padding:2px 6px;text-align:center}
+.combo-stats{display:flex;justify-content:space-between;font-size:10px;color:var(--t2)}
+.pot-win{font-size:11px;color:var(--t2);text-align:center;font-weight:600}
+.pot-win strong{color:var(--yellow)}
+/* outright */
+.out-tabs{display:flex;gap:3px}
+.ot{background:var(--bg-card);border:1px solid var(--border);color:var(--t2);padding:4px 10px;border-radius:4px;font-size:14px;transition:.15s}
+.ot.active{background:var(--bg-hover);border-color:var(--yellow)}
+.out-label{font-size:10px;color:var(--t2);padding:3px 0;text-align:center}
+.out-label strong{color:var(--yellow);font-size:11px}
+.outlist{display:flex;flex-direction:column;gap:3px;overflow-y:auto;max-height:180px}
+.out-item{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:var(--bg-card);border:1px solid var(--border);border-radius:4px;font-size:11px;transition:.15s}
+.out-item:hover{border-color:var(--yellow);background:rgba(245,197,24,.06)}
+.out-odd{font-family:var(--fd);font-weight:700;color:var(--yellow);font-size:12px}
+
+/* ===================== RIGHT SIDEBAR ===================== */
+.sidebar-r{background:var(--bg-card);border-left:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column}
+
+/* chat */
+.chat-panel{border-bottom:1px solid var(--border);display:flex;flex-direction:column;height:280px}
+.chat-hdr{display:flex;justify-content:space-between;align-items:center;padding:7px 11px;background:#070b11;border-bottom:1px solid var(--border);font-family:var(--fd);font-weight:700;font-size:13px}
+.chat-cnt{color:var(--t3);font-size:11px}
+.chat-msgs{flex:1;overflow-y:auto;padding:7px;display:flex;flex-direction:column;gap:7px}
+.cmsg .cu{font-size:10px;font-weight:700;color:var(--blue);margin-bottom:2px}
+.cmsg .cu.g{color:var(--green)}.cmsg .cu.o{color:var(--orange)}.cmsg .cu.p{color:var(--purple)}
+.ct{color:var(--t3);font-weight:400;margin-left:4px}
+.cbubble{background:var(--bg-panel);border-radius:0 7px 7px 7px;padding:5px 7px;font-size:11px;color:var(--t2);border:1px solid var(--border);display:inline-block;max-width:95%}
+.chat-input-row{display:flex;gap:5px;padding:6px 8px;border-top:1px solid var(--border)}
+.chat-inp{flex:1;background:var(--bg-dark);border:1px solid var(--border);border-radius:4px;padding:5px 8px;color:var(--t1);font-size:11px;transition:.2s}
+.chat-inp:focus{border-color:var(--yellow)}
+.chat-send{background:var(--yellow);border:none;color:#000;padding:5px 10px;border-radius:4px;font-family:var(--fd);font-weight:700;font-size:12px}
+.btn-login-chat{background:var(--yellow);border:none;color:#000;padding:8px;width:100%;font-family:var(--fd);font-weight:700;font-size:13px;transition:.2s;display:none}
+
+/* betslip */
+.betslip{border-bottom:1px solid var(--border)}
+.bs-tabs{display:flex;border-bottom:1px solid var(--border)}
+.bst{flex:1;background:transparent;border:none;color:var(--t2);padding:8px;font-family:var(--fd);font-size:13px;font-weight:600;transition:.15s;border-bottom:2px solid transparent}
+.bst.active{color:var(--t1);border-bottom-color:var(--yellow)}
+.bs-subs{display:flex;gap:5px;padding:7px 9px;border-bottom:1px solid var(--border)}
+.bss{background:var(--bg-dark);border:1px solid var(--border);color:var(--t2);padding:4px 11px;border-radius:4px;font-size:11px;transition:.15s}
+.bss.active{background:var(--bg-hover);border-color:var(--yellow);color:var(--t1)}
+.bs-empty{padding:30px;text-align:center;color:var(--t3);font-size:12px}
+.bs-sel-list{max-height:180px;overflow-y:auto}
+.bs-sel-item{padding:8px 10px;border-bottom:1px solid var(--border);position:relative}
+.bs-league{font-size:9px;color:var(--t3);margin-bottom:2px}
+.bs-teams{font-size:11px;color:var(--t1);font-weight:600;margin-bottom:3px}
+.bs-pick{font-size:10px;color:var(--t2);display:flex;justify-content:space-between;align-items:center;gap:4px}
+.bs-odd{font-family:var(--fd);font-weight:700;color:var(--yellow);font-size:14px}
+.bs-rm{position:absolute;top:6px;right:8px;background:transparent;border:none;color:var(--t3);font-size:12px;padding:2px 4px;border-radius:3px;transition:.15s}
+.bs-rm:hover{color:var(--red)}
+.bs-footer{padding:9px}
+.bs-stake-row{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.bs-lbl{font-family:var(--fd);font-size:14px;color:var(--t2)}
+.bs-inp{flex:1;background:var(--bg-dark);border:1px solid var(--border);border-radius:4px;padding:6px 8px;color:var(--t1);font-family:var(--fd);font-size:14px;font-weight:700;text-align:center;transition:.2s}
+.bs-inp:focus{border-color:var(--yellow)}
+.btn-bet-main{display:block;width:100%;background:var(--green);border:none;color:#fff;padding:10px;border-radius:6px;font-family:var(--fd);font-weight:700;font-size:16px;letter-spacing:1px;transition:.2s;margin-bottom:7px}
+.btn-bet-main:hover{background:#16a34a}
+.btn-bet-main:disabled{background:var(--t3);cursor:not-allowed}
+.bs-potential{text-align:center;font-size:11px;color:var(--t2);margin-bottom:7px}
+.bs-potential strong{color:var(--green);font-size:13px}
+.bs-qstakes{display:flex;gap:3px}
+.qs{flex:1;background:var(--bg-dark);border:1px solid var(--border);color:var(--t2);padding:5px;border-radius:4px;font-size:10px;font-family:var(--fd);font-weight:600;transition:.15s}
+.qs:hover,.qs.active{border-color:var(--yellow);color:var(--yellow);background:rgba(245,197,24,.07)}
+
+/* app panel */
+.app-panel{padding:11px;text-align:center;display:flex;flex-direction:column;gap:7px;border-bottom:1px solid var(--border)}
+.app-logo{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--yellow)}
+.app-sub{font-size:9px;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase}
+.btn-dl{border:none;padding:7px 12px;border-radius:5px;font-family:var(--fd);font-size:12px;font-weight:700;transition:.2s;width:100%}
+.btn-dl.ios{background:#1a1a2e;border:1px solid #3a3a5e;color:var(--t1)}
+.btn-dl.and{background:#1a2e1a;border:1px solid #3a5e3a;color:var(--green)}
+.btn-dl:hover{transform:translateY(-1px)}
+
+/* ===================== FOOTER ===================== */
+footer{background:#070b11;border-top:1px solid var(--border);padding:22px 28px 12px}
+.foot-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.fc h5{font-family:var(--fd);font-size:12px;font-weight:700;letter-spacing:.5px;margin-bottom:7px;text-transform:uppercase}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.fc li{font-size:11px;color:var(--t3);cursor:pointer;transition:.15s}
+.fc li:hover{color:var(--t2)}
+.crypto-ic,.social-ic{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.cic,.sic{width:24px;height:24px;background:var(--bg-panel);border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;cursor:pointer;transition:.15s}
+.cic:hover,.sic:hover{border-color:var(--yellow)}
+.foot-bot{display:flex;justify-content:space-between;align-items:center;padding-top:11px;flex-wrap:wrap;gap:8px}
+.foot-copy{font-size:10px;color:var(--t3)}
+.foot-pays{display:flex;gap:5px;flex-wrap:wrap}
+.pay-b{background:var(--bg-panel);border:1px solid var(--border);color:var(--t3);font-size:10px;font-weight:600;padding:3px 8px;border-radius:3px;letter-spacing:.5px}
+
+/* ===================== MODALS ===================== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;width:100%;max-width:420px;overflow:hidden;transform:translateY(20px);transition:transform .3s}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);background:#0a0e16}
+.modal-title{font-family:var(--fd);font-size:18px;font-weight:700}
+.modal-close{background:transparent;border:none;color:var(--t2);font-size:20px;padding:2px 6px;border-radius:4px;transition:.15s}
+.modal-close:hover{color:var(--t1);background:var(--bg-hover)}
+.modal-body{padding:20px 18px}
+/* auth tabs */
+.auth-tabs{display:flex;gap:0;margin-bottom:18px;border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+.auth-tab{flex:1;background:transparent;border:none;color:var(--t2);padding:9px;font-family:var(--fd);font-size:14px;font-weight:700;transition:.2s}
+.auth-tab.active{background:var(--yellow);color:#000}
+.form-group{display:flex;flex-direction:column;gap:4px;margin-bottom:13px}
+.form-label{font-size:11px;color:var(--t2);font-weight:600}
+.form-input{background:var(--bg-dark);border:1px solid var(--border);border-radius:6px;padding:9px 12px;color:var(--t1);font-size:13px;width:100%;transition:.2s}
+.form-input:focus{border-color:var(--yellow)}
+.form-input.err{border-color:var(--red)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-terms{font-size:10px;color:var(--t3);margin-bottom:13px;line-height:1.5}
+.form-terms a{color:var(--blue)}
+.btn-auth{width:100%;background:var(--yellow);border:none;color:#000;padding:11px;border-radius:7px;font-family:var(--fd);font-weight:700;font-size:16px;letter-spacing:.5px;transition:.2s}
+.btn-auth:hover{background:#ffd700}
+.form-or{text-align:center;color:var(--t3);font-size:11px;margin:12px 0;position:relative}
+.form-or::before,.form-or::after{content:'';position:absolute;top:50%;width:40%;height:1px;background:var(--border)}
+.form-or::before{left:0}.form-or::after{right:0}
+.social-login{display:flex;gap:8px}
+.btn-social{flex:1;background:var(--bg-panel);border:1px solid var(--border);color:var(--t1);padding:8px;border-radius:6px;font-size:12px;font-family:var(--fd);font-weight:600;transition:.2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-social:hover{border-color:var(--yellow)}
+.form-link{color:var(--blue);font-size:11px;text-align:center;display:block;margin-top:10px;cursor:pointer}
+.form-link:hover{color:var(--yellow)}
+.modal-err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:var(--red);padding:8px 12px;border-radius:5px;font-size:12px;margin-bottom:12px;display:none}
+.modal-err.show{display:block}
+
+/* payment modal */
+.pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.pay-method{background:var(--bg-panel);border:2px solid var(--border);border-radius:8px;padding:12px 8px;text-align:center;cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:5px}
+.pay-method:hover{border-color:var(--yellow)}
+.pay-method.active{border-color:var(--yellow);background:rgba(245,197,24,.07)}
+.pay-method .pm-icon{font-size:24px}
+.pay-method .pm-name{font-size:10px;color:var(--t2);font-weight:600}
+.amount-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.amt-btn{flex:1;background:var(--bg-panel);border:1px solid var(--border);color:var(--t2);padding:7px;border-radius:5px;font-family:var(--fd);font-size:14px;font-weight:700;min-width:60px;transition:.2s}
+.amt-btn:hover,.amt-btn.active{background:rgba(245,197,24,.1);border-color:var(--yellow);color:var(--yellow)}
+.pay-detail{display:none}
+.pay-detail.show{display:block}
+.card-preview{background:linear-gradient(135deg,#1a2a4a,#0d3060);border-radius:12px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+.card-preview::before{content:'';position:absolute;right:-20px;top:-20px;width:120px;height:120px;background:rgba(245,197,24,.08);border-radius:50%}
+.card-chip{width:32px;height:24px;background:linear-gradient(135deg,#c8a84b,#e6c84a);border-radius:4px;margin-bottom:14px}
+.card-num{font-family:var(--fd);font-size:17px;font-weight:700;letter-spacing:4px;margin-bottom:12px;color:rgba(255,255,255,.9)}
+.card-info{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.6)}
+.card-logo{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--yellow)}
+.btn-pay{width:100%;background:var(--green);border:none;color:#fff;padding:11px;border-radius:7px;font-family:var(--fd);font-weight:700;font-size:16px;letter-spacing:.5px;transition:.2s;margin-top:10px}
+.btn-pay:hover{background:#16a34a}
+.crypto-pay{text-align:center;padding:10px 0}
+.crypto-addr{background:var(--bg-dark);border:1px solid var(--border);border-radius:6px;padding:10px 12px;font-size:11px;color:var(--t2);word-break:break-all;margin:10px 0;font-family:monospace;cursor:pointer;transition:.2s}
+.crypto-addr:hover{border-color:var(--yellow);color:var(--t1)}
+.qr-placeholder{width:120px;height:120px;background:var(--bg-dark);border:1px solid var(--border);border-radius:8px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:40px}
+/* withdraw modal */
+.withdraw-info{background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.2);border-radius:6px;padding:10px 12px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.wi-label{font-size:11px;color:var(--t2)}
+.wi-val{font-family:var(--fd);font-size:18px;font-weight:700;color:var(--yellow)}
+
+/* profile dropdown */
+.profile-dropdown{position:absolute;top:56px;right:0;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;width:200px;overflow:hidden;display:none;z-index:300;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.profile-dropdown.open{display:block}
+.pd-header{padding:12px 14px;background:#0a0e16;border-bottom:1px solid var(--border)}
+.pd-username{font-family:var(--fd);font-size:15px;font-weight:700}
+.pd-email{font-size:10px;color:var(--t2)}
+.pd-balance{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.pd-bal-label{font-size:11px;color:var(--t2)}
+.pd-bal-val{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--yellow)}
+.pd-item{display:flex;align-items:center;gap:8px;padding:9px 14px;color:var(--t2);transition:.15s;font-size:12.5px}
+.pd-item:hover{background:var(--bg-hover);color:var(--t1)}
+.pd-sep{height:1px;background:var(--border);margin:4px 0}
+.pd-item.red:hover{color:var(--red)}
+
+/* history modal */
+.hist-tabs{display:flex;gap:3px;margin-bottom:13px}
+.ht{background:var(--bg-panel);border:1px solid var(--border);color:var(--t2);padding:5px 11px;border-radius:4px;font-size:11.5px;font-weight:500;transition:.15s}
+.ht.active{background:var(--yellow);border-color:var(--yellow);color:#000;font-weight:700}
+.hist-list{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow-y:auto}
+.hist-item{background:var(--bg-panel);border:1px solid var(--border);border-radius:6px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center}
+.hi-left{display:flex;flex-direction:column;gap:2px}
+.hi-match{font-size:12px;font-weight:600;color:var(--t1)}
+.hi-meta{font-size:10px;color:var(--t2)}
+.hi-right{text-align:right}
+.hi-amount{font-family:var(--fd);font-size:14px;font-weight:700}
+.hi-amount.win{color:var(--green)}.hi-amount.loss{color:var(--red)}.hi-amount.pending{color:var(--yellow)}
+.hi-status{font-size:9px;text-transform:uppercase;letter-spacing:.5px;margin-top:1px}
+.hi-status.win{color:var(--green)}.hi-status.loss{color:var(--red)}.hi-status.pending{color:var(--yellow)}
+
+/* toast */
+.toast{position:fixed;top:66px;right:16px;background:var(--green);color:#fff;padding:11px 18px;border-radius:8px;font-family:var(--fd);font-weight:700;font-size:14px;z-index:9999;transform:translateX(150%);transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 30px rgba(34,197,94,.4);max-width:300px}
+.toast.err{background:var(--red);box-shadow:0 8px 30px rgba(239,68,68,.4)}
+.toast.info{background:var(--blue);box-shadow:0 8px 30px rgba(59,130,246,.4)}
+.toast.show{transform:translateX(0)}
+
+/* paying success animation */
+.pay-success{text-align:center;padding:20px 0}
+.pay-success .check{font-size:56px;animation:bounce .5s ease}
+.pay-success h3{font-family:var(--fd);font-size:22px;font-weight:700;margin:10px 0 5px}
+.pay-success p{color:var(--t2);font-size:13px}
+@keyframes bounce{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+/* profile nav position fix */
+.nav-profile-wrap{position:relative}
+
+/* responsive */
+@media(max-width:1200px){.layout{grid-template-columns:200px 1fr}.sidebar-r{display:none}.mgrid{grid-template-columns:repeat(2,1fr)}.bgrid{grid-template-columns:repeat(2,1fr)}.upgrid{grid-template-columns:repeat(2,1fr)}.foot-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){.layout{grid-template-columns:1fr}.sidebar-l{display:none}.mgrid{grid-template-columns:1fr}.bgrid{grid-template-columns:1fr}.upgrid{grid-template-columns:1fr}.nav-links{display:none}.foot-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
 
-<!-- TOP NAV -->
-<header class="top-nav">
-  <div class="nav-logo">
-    <span class="logo-icon">⚡</span>
-    <span class="logo-text">Bet<span class="logo-accent">mart</span></span>
-  </div>
+<!-- ===================== TOP NAV ===================== -->
+<header class="topnav">
+  <div class="logo">⚡ Bet<span>mart</span></div>
   <nav class="nav-links">
-    <a href="#" class="nav-link active">Home</a>
-    <a href="#" class="nav-link">Sports</a>
-    <a href="#" class="nav-link">Live</a>
-    <a href="#" class="nav-link">Casino</a>
-    <a href="#" class="nav-link">Promotions</a>
-    <a href="#" class="nav-link highlight">Vip</a>
+    <a class="nav-link active" href="#">Home</a>
+    <a class="nav-link" href="#">Sports</a>
+    <a class="nav-link" href="#">Live</a>
+    <a class="nav-link" href="#">Casino</a>
+    <a class="nav-link" href="#">Promotions</a>
+    <a class="nav-link vip" href="#">Vip</a>
   </nav>
-  <div class="nav-search">
-    <input type="text" placeholder="Search..." class="search-input">
-    <span class="search-icon">🔍</span>
+  <div class="navsearch">
+    <input type="text" placeholder="Search...">
+    <span class="si">🔍</span>
   </div>
   <div class="nav-actions">
-    <button class="btn-login">Login</button>
-    <button class="btn-signup">Sign Up</button>
-    <span class="flag">🇬🇧</span>
+    <!-- Guests -->
+    <div id="guestActions">
+      <button class="btn-login" onclick="openModal('authModal')">Login</button>
+      <button class="btn-signup" onclick="openModal('authModal');switchAuthTab('register')">Sign Up</button>
+    </div>
+    <!-- Logged in -->
+    <div class="user-nav" id="userActions">
+      <span class="user-balance" id="navBalance">€0.00</span>
+      <button class="btn-deposit" onclick="openModal('depositModal')">+ Deposit</button>
+      <div class="nav-profile-wrap">
+        <div class="user-avatar" id="userAvatar" onclick="toggleProfileDropdown()">U</div>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="pd-header">
+            <div class="pd-username" id="pdUsername">User</div>
+            <div class="pd-email" id="pdEmail">user@mail.com</div>
+          </div>
+          <div class="pd-balance">
+            <span class="pd-bal-label">Solde</span>
+            <span class="pd-bal-val" id="pdBalance">€0.00</span>
+          </div>
+          <div class="pd-item" onclick="openModal('depositModal');closeDropdown()">💳 Déposer</div>
+          <div class="pd-item" onclick="openModal('withdrawModal');closeDropdown()">💸 Retirer</div>
+          <div class="pd-item" onclick="openModal('historyModal');closeDropdown()">📋 Historique</div>
+          <div class="pd-sep"></div>
+          <div class="pd-item red" onclick="logout()">🚪 Déconnexion</div>
+        </div>
+      </div>
+    </div>
+    <span style="font-size:18px;cursor:pointer">🇬🇧</span>
   </div>
 </header>
 
-<!-- SPORT ICONS BAR -->
-<div class="sport-icons-bar">
-  <button class="sport-icon-btn active" title="Soccer">⚽</button>
-  <button class="sport-icon-btn" title="Basketball">🏀</button>
-  <button class="sport-icon-btn" title="Tennis">🎾</button>
-  <button class="sport-icon-btn" title="Hockey">🏒</button>
-  <button class="sport-icon-btn" title="Baseball">⚾</button>
-  <button class="sport-icon-btn" title="American Football">🏈</button>
-  <button class="sport-icon-btn" title="Boxing">🥊</button>
-  <button class="sport-icon-btn" title="Volleyball">🏐</button>
-  <button class="sport-icon-btn" title="Cricket">🏏</button>
-  <button class="sport-icon-btn" title="Rugby">🏉</button>
-  <button class="sport-icon-btn" title="Swimming">🏊</button>
-  <button class="sport-icon-btn" title="Horse Racing">🏇</button>
-  <button class="sport-icon-btn" title="Cycling">🚴</button>
-  <button class="sport-icon-btn" title="Formula 1">🏎️</button>
-  <button class="sport-icon-btn" title="Darts">🎯</button>
-  <button class="sport-icon-btn" title="Esports">🎮</button>
+<!-- sport icons bar -->
+<div class="sport-bar" id="sportBar">
+  <button class="sib active" title="Soccer" onclick="setActiveSport(this)">⚽</button>
+  <button class="sib" title="Basketball" onclick="setActiveSport(this)">🏀</button>
+  <button class="sib" title="Tennis" onclick="setActiveSport(this)">🎾</button>
+  <button class="sib" title="Hockey" onclick="setActiveSport(this)">🏒</button>
+  <button class="sib" title="Baseball" onclick="setActiveSport(this)">⚾</button>
+  <button class="sib" title="Football" onclick="setActiveSport(this)">🏈</button>
+  <button class="sib" title="Boxing" onclick="setActiveSport(this)">🥊</button>
+  <button class="sib" title="Volleyball" onclick="setActiveSport(this)">🏐</button>
+  <button class="sib" title="Cricket" onclick="setActiveSport(this)">🏏</button>
+  <button class="sib" title="Rugby" onclick="setActiveSport(this)">🏉</button>
+  <button class="sib" title="Golf" onclick="setActiveSport(this)">⛳</button>
+  <button class="sib" title="F1" onclick="setActiveSport(this)">🏎️</button>
+  <button class="sib" title="Darts" onclick="setActiveSport(this)">🎯</button>
+  <button class="sib" title="Esports" onclick="setActiveSport(this)">🎮</button>
+  <button class="sib" title="Cycling" onclick="setActiveSport(this)">🚴</button>
+  <button class="sib" title="Horse Racing" onclick="setActiveSport(this)">🏇</button>
 </div>
 
-<div class="main-layout">
+<!-- ===================== MAIN LAYOUT ===================== -->
+<div class="layout">
 
-  <!-- LEFT SIDEBAR -->
-  <aside class="sidebar-left">
-    <div class="sidebar-section">
-      <h4 class="sidebar-title">MAIN MENU</h4>
-      <ul class="sidebar-menu">
-        <li class="menu-item"><span class="menu-icon">🎰</span> Casino <span class="menu-arrow">›</span></li>
-        <li class="menu-item active"><span class="menu-icon">⚽</span> Sport <span class="menu-arrow">›</span></li>
-      </ul>
-      <ul class="sidebar-sports">
-        <li class="sport-item"><span>⚽</span> Soccer</li>
-        <li class="sport-item"><span>🏀</span> Basketball</li>
-        <li class="sport-item"><span>🏐</span> Volleyball</li>
-        <li class="sport-item"><span>🏒</span> Hockey</li>
-        <li class="sport-item"><span>🎾</span> Tennis</li>
-        <li class="sport-item"><span>🥊</span> Boxing</li>
-        <li class="sport-item"><span>🏏</span> Cricket</li>
-        <li class="sport-item"><span>🏓</span> Table Tennis</li>
-        <li class="sport-item"><span>🏉</span> Rugby</li>
-        <li class="sport-item"><span>🏈</span> American Football</li>
-        <li class="sport-item"><span>🏊</span> Swimming</li>
-        <li class="sport-item"><span>🏇</span> Horse Racing</li>
-        <li class="sport-item"><span>🏃</span> Run</li>
-        <li class="sport-item"><span>🤼</span> Wrestling</li>
-        <li class="sport-item"><span>🎯</span> Darts</li>
-        <li class="sport-item"><span>🚴</span> Cycling</li>
-        <li class="sport-item"><span>🏎️</span> Formula 1</li>
-        <li class="sport-item"><span>🎮</span> Esports <span class="menu-arrow">›</span></li>
-        <li class="sport-item"><span>🖼️</span> NFT <span class="menu-arrow">›</span></li>
-        <li class="sport-item"><span>₿</span> Crypto Futures <span class="menu-arrow">›</span></li>
-        <li class="sport-item"><span>💼</span> Crypto Portfolio <span class="menu-arrow">›</span></li>
-      </ul>
+<!-- LEFT SIDEBAR -->
+<aside class="sidebar-l">
+  <div class="sb-sec">
+    <div class="sb-title">MAIN MENU</div>
+    <div class="sb-item"><span>🎰</span>Casino<span class="arr">›</span></div>
+    <div class="sb-item active"><span>⚽</span>Sport<span class="arr">›</span></div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-item"><span>⚽</span>Soccer</div>
+    <div class="sb-item"><span>🏀</span>Basketball</div>
+    <div class="sb-item"><span>🏐</span>Volleyball</div>
+    <div class="sb-item"><span>🏒</span>Hockey</div>
+    <div class="sb-item"><span>🎾</span>Tennis</div>
+    <div class="sb-item"><span>🥊</span>Boxing</div>
+    <div class="sb-item"><span>🏏</span>Cricket</div>
+    <div class="sb-item"><span>🏓</span>Table Tennis</div>
+    <div class="sb-item"><span>🏉</span>Rugby</div>
+    <div class="sb-item"><span>🏈</span>American Football</div>
+    <div class="sb-item"><span>🏊</span>Swimming</div>
+    <div class="sb-item"><span>🏇</span>Horse Racing</div>
+    <div class="sb-item"><span>🏃</span>Run</div>
+    <div class="sb-item"><span>🤼</span>Wrestling</div>
+    <div class="sb-item"><span>🎯</span>Darts</div>
+    <div class="sb-item"><span>🚴</span>Cycling</div>
+    <div class="sb-item"><span>🏎️</span>Formula 1</div>
+    <div class="sb-item"><span>🎮</span>Esports<span class="arr">›</span></div>
+    <div class="sb-item"><span>🖼️</span>NFT<span class="arr">›</span></div>
+    <div class="sb-item"><span>₿</span>Crypto Futures<span class="arr">›</span></div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-title">BETMART COIN</div>
+    <div class="sb-item"><span>📊</span>Dashboard</div>
+    <div class="sb-item"><span>₿</span>Bitcoin exchange</div>
+    <div class="sb-item"><span>🏦</span>SBC Napoli<span class="badge-new">NEW</span></div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-title">MORE</div>
+    <div class="sb-item"><span>🎰</span>Jackpot – $1.50k</div>
+    <div class="sb-item"><span>🏆</span>$25k Race</div>
+    <div class="sb-item"><span>📺</span>Streams</div>
+    <div class="sb-item"><span>📰</span>News</div>
+    <div class="sb-item"><span>🎧</span>Support 24/7</div>
+  </div>
+  <div class="sb-payment">
+    <span style="font-size:10px;color:var(--t3)">🍎Pay &nbsp; VISA &nbsp; GPay</span>
+    <button class="btn-crypto" onclick="openModal('depositModal')">Buy crypto</button>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero" id="heroBanner">
+    <div class="hero-ov"></div>
+    <div class="hero-c">
+      <div class="hero-pct">100%</div>
+      <div class="hero-title">WELCOME BONUS</div>
+      <div class="hero-sub">Get your bonus right now</div>
+      <button class="btn-bonus" onclick="openModal('authModal');switchAuthTab('register')">Get a bonus</button>
+    </div>
+    <div class="hero-dots">
+      <span class="dot active" onclick="heroSlide(0)"></span>
+      <span class="dot" onclick="heroSlide(1)"></span>
+      <span class="dot" onclick="heroSlide(2)"></span>
+    </div>
+  </div>
+
+  <!-- TOP MATCHES -->
+  <div class="sec">
+    <div class="sec-hdr"><span>👑</span><span class="sec-title">Top Matches</span></div>
+    <div class="tabs">
+      <button class="tab active" onclick="setTab(this,'.tabs')">All</button>
+      <button class="tab" onclick="setTab(this,'.tabs')">⚽ Soccer</button>
+      <button class="tab" onclick="setTab(this,'.tabs')">🏀 Basketball</button>
+      <button class="tab" onclick="setTab(this,'.tabs')">🏐 Volleyball</button>
+      <button class="tab" onclick="setTab(this,'.tabs')">⚾ Baseball</button>
+      <button class="tab" onclick="setTab(this,'.tabs')">🎾 Tennis</button>
+      <button class="tab" onclick="setTab(this,'.tabs')">🥊 Boxing</button>
+      <button class="tab" onclick="setTab(this,'.tabs')">🏒 Hockey</button>
+      <button class="tab" onclick="setTab(this,'.tabs')">🏈 Ameri. Football</button>
+    </div>
+    <div class="mgrid" id="topMatchesGrid"></div>
+  </div>
+
+  <!-- LIVE MATCHES -->
+  <div class="sec">
+    <div class="sec-hdr"><span class="live-dot"></span><span class="sec-title">Live Matches</span></div>
+    <div class="tabs">
+      <button class="tab active" onclick="setTab(this,'.sec:nth-of-type(2) .tabs')">All</button>
+      <button class="tab" onclick="setTab(this,'.sec:nth-of-type(2) .tabs')">⚽ Soccer</button>
+      <button class="tab" onclick="setTab(this,'.sec:nth-of-type(2) .tabs')">🏀 Basketball</button>
+      <button class="tab" onclick="setTab(this,'.sec:nth-of-type(2) .tabs')">🎾 Tennis</button>
+      <button class="tab" onclick="setTab(this,'.sec:nth-of-type(2) .tabs')">🏒 Hockey</button>
+      <button class="tab" onclick="setTab(this,'.sec:nth-of-type(2) .tabs')">🥊 Boxing</button>
+    </div>
+    <div class="mgrid" id="liveMatchesGrid"></div>
+  </div>
+
+  <!-- UPCOMING -->
+  <div class="up-sec">
+    <div class="upgrid" id="upcomingGrid"></div>
+  </div>
+
+  <!-- BOTTOM GRID -->
+  <div class="bgrid">
+    <!-- Countdown card -->
+    <div class="bcard">
+      <div class="bcard-hdr">👑 Top Matches</div>
+      <div class="cdown">
+        <span class="cdlabel">EVENT STARTS IN</span>
+        <div class="cdtimer">
+          <div class="cdblock"><span id="cd-d">00</span><small>DAYS</small></div>
+          <div class="cdsep">:</div>
+          <div class="cdblock"><span id="cd-h">00</span><small>HOURS</small></div>
+          <div class="cdsep">:</div>
+          <div class="cdblock"><span id="cd-m">15</span><small>MINS</small></div>
+          <div class="cdsep">:</div>
+          <div class="cdblock"><span id="cd-s">24</span><small>SEC</small></div>
+        </div>
+      </div>
+      <div class="bmatch"><span>🇮🇹 Italy - Serie A</span><span>Today, 19:30</span></div>
+      <div class="bmteams">
+        <div class="bteam">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Sassuolo_Calcio_Logo_2013.svg/150px-Sassuolo_Calcio_Logo_2013.svg.png" class="tlogosm" alt="">
+          <span>Sassuolo Calcio</span>
+        </div>
+        <span class="vs-sm">VS</span>
+        <div class="bteam">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/AC_Monza_logo.svg/150px-AC_Monza_logo.svg.png" class="tlogosm" alt="">
+          <span>AC Monza</span>
+        </div>
+      </div>
+      <div class="bodds">
+        <button class="bodb active" onclick="selectBottomOdd(this,'2.1','Sassuolo Calcio vs AC Monza','Sassuolo')">2.1</button>
+        <button class="bodb" onclick="selectBottomOdd(this,'3.8','Sassuolo Calcio vs AC Monza','Draw')">3.8</button>
+        <button class="bodb" onclick="selectBottomOdd(this,'3.2','Sassuolo Calcio vs AC Monza','AC Monza')">3.2</button>
+      </div>
+      <div class="stake-row">
+        <button class="sk" onclick="setStake(10)">$10</button>
+        <button class="sk" onclick="setStake(10)">10</button>
+        <button class="sk" onclick="setStake(100)">100</button>
+        <button class="sk" onclick="setStake(1000)">1000</button>
+        <button class="sk" onclick="setStake(10000)">10000</button>
+      </div>
+      <button class="pbet-btn" onclick="quickBet()">Place bet</button>
+      <a class="golink" href="#">Go to event →</a>
     </div>
 
-    <div class="sidebar-section">
-      <h4 class="sidebar-title">BETMART COIN</h4>
-      <ul class="sidebar-menu">
-        <li class="menu-item"><span class="menu-icon">📊</span> Dashboard</li>
-        <li class="menu-item"><span class="menu-icon">₿</span> Bitcoin exchange</li>
-        <li class="menu-item"><span class="menu-icon">🏦</span> SBC Napoli <span class="badge-new">NEW</span></li>
-      </ul>
+    <!-- Hot Combos -->
+    <div class="bcard">
+      <div class="bcard-hdr fire">🔥 Hot Combos</div>
+      <div class="combos">
+        <div class="ci-item"><div class="ci-teams"><span class="ci-team">Sassuolo Calcio</span><span class="ci-match">Sassuolo vs AC Monza</span></div><span class="ci-odd">2.1</span></div>
+        <div class="ci-item"><div class="ci-teams"><span class="ci-team">RC Celta de Vigo</span><span class="ci-match">UD Las Palmas vs RC Celta</span></div><span class="ci-odd">2.65</span></div>
+        <div class="ci-item"><div class="ci-teams"><span class="ci-team">ACF Fiorentina</span><span class="ci-match">Fiorentina vs Cagliari Calcio</span></div><span class="ci-odd">2.13</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="combo-boost">+1/8 Comboboost</div>
+        <div class="stake-row small">
+          <button class="sk" onclick="setStake(10)">$10</button>
+          <button class="sk" onclick="setStake(10)">10</button>
+          <button class="sk" onclick="setStake(100)">100</button>
+          <button class="sk" onclick="setStake(1000)">1000</button>
+        </div>
+        <div class="combo-stats"><span>Total Odds: <strong>20.447</strong></span><span style="color:var(--green)">+1.15</span></div>
+        <div class="pot-win">POTENTIAL WIN: <strong>204.67 $</strong></div>
+      </div>
+      <button class="pbet-btn" onclick="quickBet()">Place bet</button>
+      <a class="golink" href="#">Go to events →</a>
     </div>
 
-    <div class="sidebar-section">
-      <h4 class="sidebar-title">MORE</h4>
-      <ul class="sidebar-menu">
-        <li class="menu-item"><span class="menu-icon">🎰</span> Jackpot – $1.50k</li>
-        <li class="menu-item"><span class="menu-icon">🏆</span> $25k Race</li>
-        <li class="menu-item"><span class="menu-icon">📺</span> Streams</li>
-        <li class="menu-item"><span class="menu-icon">📰</span> News</li>
-        <li class="menu-item"><span class="menu-icon">🎧</span> Support 24/7</li>
-      </ul>
+    <!-- Top Outright -->
+    <div class="bcard">
+      <div class="bcard-hdr green">🏆 Top Outright</div>
+      <div class="out-tabs">
+        <button class="ot" onclick="setOt(this)">⚽</button>
+        <button class="ot active" onclick="setOt(this)">🏀</button>
+        <button class="ot" onclick="setOt(this)">🎾</button>
+        <button class="ot" onclick="setOt(this)">🥊</button>
+      </div>
+      <div class="out-label">Oct 6, 22:00<br><strong>LIGA1 WINNER</strong></div>
+      <div class="outlist">
+        <div class="out-item" onclick="addOutrightToBetslip(this,'Paris Saint Germain','1.21')"><span>Paris Saint Germain</span><span class="out-odd">1.21</span></div>
+        <div class="out-item" onclick="addOutrightToBetslip(this,'AS Monaco','13.0')"><span>AS Monaco</span><span class="out-odd">13.0</span></div>
+        <div class="out-item" onclick="addOutrightToBetslip(this,'Olympique Marseille','14.7')"><span>Olympique Marseille</span><span class="out-odd">14.7</span></div>
+        <div class="out-item" onclick="addOutrightToBetslip(this,'OGC Nice','18.1')"><span>OGC Nice</span><span class="out-odd">18.1</span></div>
+        <div class="out-item" onclick="addOutrightToBetslip(this,'Lille OSC','32.0')"><span>Lille OSC</span><span class="out-odd">32.0</span></div>
+        <div class="out-item" onclick="addOutrightToBetslip(this,'Stade Rennes','60.0')"><span>Stade Rennes</span><span class="out-odd">60.0</span></div>
+        <div class="out-item" onclick="addOutrightToBetslip(this,'Stade Reims','110.0')"><span>Stade Reims</span><span class="out-odd">110.0</span></div>
+        <div class="out-item" onclick="addOutrightToBetslip(this,'RC Lens','160.0')"><span>RC Lens</span><span class="out-odd">160.0</span></div>
+      </div>
+      <a class="golink" href="#">Go to Outright →</a>
     </div>
+  </div>
 
-    <div class="sidebar-payment">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Apple_Pay_logo.svg" alt="Apple Pay" style="height:18px;filter:invert(1)">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" style="height:14px;filter:invert(1)">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="" style="height:14px;filter:invert(1) opacity(0)">
-      <span style="color:#aaa;font-size:11px">Google Pay</span>
-      <button class="btn-crypto">Buy crypto</button>
+</main>
+
+<!-- RIGHT SIDEBAR -->
+<aside class="sidebar-r">
+
+  <!-- Chat -->
+  <div class="chat-panel">
+    <div class="chat-hdr"><span>💬 Chat</span><span class="chat-cnt" id="chatCount">– 200</span></div>
+    <div class="chat-msgs" id="chatMessages">
+      <div class="cmsg"><div class="cu">Robert <span class="ct">00:15</span></div><div class="cbubble">Je viens de gagner €200 ! 🎉</div></div>
+      <div class="cmsg"><div class="cu g">Koko <span class="ct">00:15</span></div><div class="cbubble">😊😊 bravo!</div></div>
+      <div class="cmsg"><div class="cu">Riko <span class="ct">00:14</span></div><div class="cbubble">C'est facile, faites confiance!</div></div>
+      <div class="cmsg"><div class="cu o">The Cat <span class="ct">00:14</span></div><div class="cbubble">Je veux aussi! Dites moi comment!</div></div>
+      <div class="cmsg"><div class="cu">Bob <span class="ct">00:14</span></div><div class="cbubble">Pariez! C'est magique 🎬</div></div>
     </div>
-  </aside>
-
-  <!-- MAIN CONTENT -->
-  <main class="main-content">
-
-    <!-- HERO BANNER -->
-    <div class="hero-banner">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <div class="hero-badge">100%</div>
-        <h1 class="hero-title">WELCOME BONUS</h1>
-        <p class="hero-subtitle">Get your bonus right now</p>
-        <button class="btn-bonus">Get a bonus</button>
-      </div>
-      <div class="hero-image">
-        <div class="hero-player"></div>
-      </div>
-      <div class="hero-dots">
-        <span class="dot active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-      </div>
+    <div class="chat-input-row" id="chatInputRow" style="display:none">
+      <input class="chat-inp" id="chatInput" placeholder="Envoyer un message..." maxlength="100" onkeydown="if(event.key==='Enter')sendChatMsg()">
+      <button class="chat-send" onclick="sendChatMsg()">↩</button>
     </div>
+    <button class="btn-login-chat" id="loginChatBtn" onclick="openModal('authModal')" style="display:block">Login to chat</button>
+  </div>
 
-    <!-- TOP MATCHES -->
-    <section class="section">
-      <div class="section-header">
-        <span class="section-icon">👑</span>
-        <h2 class="section-title">Top Matches</h2>
-      </div>
-      <div class="sport-tabs">
-        <button class="tab-btn active">All</button>
-        <button class="tab-btn">⚽ Soccer</button>
-        <button class="tab-btn">🏀 Basketball</button>
-        <button class="tab-btn">🏐 Volleyball</button>
-        <button class="tab-btn">⚾ Baseball</button>
-        <button class="tab-btn">🎾 Tennis</button>
-        <button class="tab-btn">🥊 Boxing</button>
-        <button class="tab-btn">🏒 Hockey</button>
-        <button class="tab-btn">🏈 American Football</button>
-      </div>
-
-      <div class="matches-grid">
-        <!-- Match 1 -->
-        <div class="match-card">
-          <div class="match-header">
-            <span class="match-league">🇮🇹 Italy - Serie A</span>
-            <span class="match-time">Today, 19:30</span>
-            <span class="match-num">11</span>
-          </div>
-          <div class="match-teams">
-            <div class="team">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Sassuolo_Calcio_Logo_2013.svg/150px-Sassuolo_Calcio_Logo_2013.svg.png" alt="Sassuolo" class="team-logo">
-              <span class="team-name">Sassuolo Calcio</span>
-            </div>
-            <div class="vs-divider">
-              <span class="vs-text">1×2</span>
-            </div>
-            <div class="team">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/AC_Monza_logo.svg/150px-AC_Monza_logo.svg.png" alt="Monza" class="team-logo">
-              <span class="team-name">AC Monza</span>
-            </div>
-          </div>
-          <div class="match-odds">
-            <button class="odd-btn">Sassuolo <span class="odd-val">2.15</span></button>
-            <button class="odd-btn">draw <span class="odd-val">3.8</span></button>
-            <button class="odd-btn">AC Monza <span class="odd-val">3.1</span></button>
-          </div>
-        </div>
-
-        <!-- Match 2 -->
-        <div class="match-card">
-          <div class="match-header">
-            <span class="match-league">🇬🇧 England - Premier</span>
-            <span class="match-time">Today, 19:30</span>
-            <span class="match-num">9</span>
-          </div>
-          <div class="match-teams">
-            <div class="team">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Fulham_FC_%28shield%29.svg/150px-Fulham_FC_%28shield%29.svg.png" alt="Fulham" class="team-logo">
-              <span class="team-name">Fulham FC</span>
-            </div>
-            <div class="vs-divider">
-              <span class="vs-text">1×2</span>
-            </div>
-            <div class="team">
-              <img src="https://upload.wikimedia.org/wikipedia/en/thumb/c/cc/Chelsea_FC.svg/150px-Chelsea_FC.svg.png" alt="Chelsea" class="team-logo">
-              <span class="team-name">Chelsea FC</span>
-            </div>
-          </div>
-          <div class="match-odds">
-            <button class="odd-btn">Fulham <span class="odd-val">2.15</span></button>
-            <button class="odd-btn">draw <span class="odd-val">3.8</span></button>
-            <button class="odd-btn">Chelsea <span class="odd-val">3.1</span></button>
-          </div>
-        </div>
-
-        <!-- Match 3 -->
-        <div class="match-card">
-          <div class="match-header">
-            <span class="match-league">🇪🇸 Spain - La Liga</span>
-            <span class="match-time">Today, 19:30</span>
-            <span class="match-num">14</span>
-          </div>
-          <div class="match-teams">
-            <div class="team">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Escudo_UD_Las_Palmas.svg/150px-Escudo_UD_Las_Palmas.svg.png" alt="Las Palmas" class="team-logo">
-              <span class="team-name">UD Las Palmas</span>
-            </div>
-            <div class="vs-divider">
-              <span class="vs-text">1×2</span>
-            </div>
-            <div class="team">
-              <img src="https://upload.wikimedia.org/wikipedia/en/thumb/6/6e/RC_Celta_de_Vigo_logo.svg/150px-RC_Celta_de_Vigo_logo.svg.png" alt="Celta Vigo" class="team-logo">
-              <span class="team-name">RC Celta de Vigo</span>
-            </div>
-          </div>
-          <div class="match-odds">
-            <button class="odd-btn">Las Palmas <span class="odd-val">2.15</span></button>
-            <button class="odd-btn">draw <span class="odd-val">3.8</span></button>
-            <button class="odd-btn">Celta <span class="odd-val">3.1</span></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- LIVE MATCHES -->
-    <section class="section">
-      <div class="section-header">
-        <span class="live-dot"></span>
-        <h2 class="section-title">Live Matches</h2>
-      </div>
-      <div class="sport-tabs">
-        <button class="tab-btn active">All</button>
-        <button class="tab-btn">⚽ Soccer</button>
-        <button class="tab-btn">🏀 Basketball</button>
-        <button class="tab-btn">🏐 Volleyball</button>
-        <button class="tab-btn">⚾ Baseball</button>
-        <button class="tab-btn">🎾 Tennis</button>
-        <button class="tab-btn">🥊 Boxing</button>
-        <button class="tab-btn">🏒 Hockey</button>
-        <button class="tab-btn">🏈 American Football</button>
-      </div>
-
-      <div class="matches-grid">
-        <!-- Live Match 1 -->
-        <div class="match-card live">
-          <div class="match-header">
-            <span class="match-league">🇮🇹 Italy - Serie A</span>
-            <span class="match-time live-time">Today, 19:30</span>
-            <span class="match-num">11</span>
-          </div>
-          <div class="match-teams">
-            <div class="team">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Sassuolo_Calcio_Logo_2013.svg/150px-Sassuolo_Calcio_Logo_2013.svg.png" alt="Sassuolo" class="team-logo">
-              <span class="team-name">Sassuolo Calcio</span>
-              <span class="live-score">0</span>
-            </div>
-            <div class="vs-divider">
-              <span class="half-badge">1st half</span>
-            </div>
-            <div class="team">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/AC_Monza_logo.svg/150px-AC_Monza_logo.svg.png" alt="Monza" class="team-logo">
-              <span class="team-name">AC Monza</span>
-              <span class="live-score">0</span>
-            </div>
-          </div>
-          <div class="match-odds">
-            <button class="odd-btn selected">Sassuolo <span class="odd-val">1.77</span></button>
-            <button class="odd-btn">draw <span class="odd-val">3.4</span></button>
-            <button class="odd-btn">AC Monza <span class="odd-val">5.0</span></button>
-          </div>
-        </div>
-
-        <!-- Live Match 2 -->
-        <div class="match-card live">
-          <div class="match-header">
-            <span class="match-league">🇮🇹 Italy - Serie A</span>
-            <span class="match-time live-time">Today, 18:30</span>
-            <span class="match-num">7</span>
-          </div>
-          <div class="match-teams">
-            <div class="team">
-              <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d2/Torino_FC_Logo.svg/150px-Torino_FC_Logo.svg.png" alt="Torino" class="team-logo">
-              <span class="team-name">Tarino FC</span>
-              <span class="live-score">0</span>
-            </div>
-            <div class="vs-divider">
-              <span class="half-badge">1st half</span>
-            </div>
-            <div class="team">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Hellas_Verona_FC_Logo_%282020%29.svg/150px-Hellas_Verona_FC_Logo_%282020%29.svg.png" alt="Verona" class="team-logo">
-              <span class="team-name">Hellas Verona</span>
-              <span class="live-score">0</span>
-            </div>
-          </div>
-          <div class="match-odds">
-            <button class="odd-btn">Tarino <span class="odd-val">1.77</span></button>
-            <button class="odd-btn">draw <span class="odd-val">3.4</span></button>
-            <button class="odd-btn">Verona <span class="odd-val">5.0</span></button>
-          </div>
-        </div>
-
-        <!-- Live Match 3 -->
-        <div class="match-card live">
-          <div class="match-header">
-            <span class="match-league">🇮🇹 Italy - Serie A</span>
-            <span class="match-time live-time">Today, 22:30</span>
-            <span class="match-num">5</span>
-          </div>
-          <div class="match-teams">
-            <div class="team">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/AFC_Fiorentina_logo.svg/150px-AFC_Fiorentina_logo.svg.png" alt="Fiorentina" class="team-logo">
-              <span class="team-name">AFC Fiorentina</span>
-              <span class="live-score">1</span>
-            </div>
-            <div class="vs-divider">
-              <span class="half-badge">1st half</span>
-            </div>
-            <div class="team">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Cagliari_Calcio_1920.svg/150px-Cagliari_Calcio_1920.svg.png" alt="Cagliari" class="team-logo">
-              <span class="team-name">Cagliari Calcio</span>
-              <span class="live-score">0</span>
-            </div>
-          </div>
-          <div class="match-odds">
-            <button class="odd-btn">Fiorentina <span class="odd-val">3.27</span></button>
-            <button class="odd-btn">draw <span class="odd-val">3.4</span></button>
-            <button class="odd-btn">Cagliari <span class="odd-val">3.1</span></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- UPCOMING NFL/EPL -->
-    <section class="section upcoming-section">
-      <div class="upcoming-scroll">
-        <div class="upcoming-card">
-          <div class="upcoming-header">
-            <span class="league-badge nfl">🏈 USA-NFL</span>
-            <span class="upcoming-time">In 2 days, 03:15</span>
-          </div>
-          <div class="upcoming-teams">
-            <div class="upteam">
-              <div class="upteam-logo commanders"></div>
-              <span>Washington Commanders</span>
-            </div>
-            <div class="upteam-vs">VS</div>
-            <div class="upteam">
-              <div class="upteam-logo bears"></div>
-              <span>Chicago Bears</span>
-            </div>
-          </div>
-          <div class="upcoming-odds">
-            <button class="upcoming-odd">Washington <span>1.4</span></button>
-            <button class="upcoming-odd">Chicago <span>2.95</span></button>
-          </div>
-        </div>
-
-        <div class="upcoming-card">
-          <div class="upcoming-header">
-            <span class="league-badge nfl">🏈 USA-NFL</span>
-            <span class="upcoming-time">In 2 days, 03:15</span>
-          </div>
-          <div class="upcoming-teams">
-            <div class="upteam">
-              <div class="upteam-logo bills"></div>
-              <span>Buffalo Bills</span>
-            </div>
-            <div class="upteam-vs">VS</div>
-            <div class="upteam">
-              <div class="upteam-logo jaguars"></div>
-              <span>Jacksonville Jaguars</span>
-            </div>
-          </div>
-          <div class="upcoming-odds">
-            <button class="upcoming-odd">Buffalo <span>1.4</span></button>
-            <button class="upcoming-odd">Jacksonville <span>2.96</span></button>
-          </div>
-        </div>
-
-        <div class="upcoming-card">
-          <div class="upcoming-header">
-            <span class="league-badge epl">⚽ England-Premier League</span>
-            <span class="upcoming-time">Oct, 16:40</span>
-          </div>
-          <div class="upcoming-teams">
-            <div class="upteam">
-              <div class="upteam-logo fulham"></div>
-              <span>Fulham FC</span>
-            </div>
-            <div class="upteam-vs">VS</div>
-            <div class="upteam">
-              <div class="upteam-logo spurs"></div>
-              <span>Tottenham Hotspur</span>
-            </div>
-          </div>
-          <div class="upcoming-odds">
-            <button class="upcoming-odd">Fulham <span>1.34</span></button>
-            <button class="upcoming-odd">Tottenham <span>2.95</span></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BOTTOM 3 SECTIONS -->
-    <div class="bottom-grid">
-
-      <!-- Top Matches countdown -->
-      <div class="bottom-card">
-        <div class="bottom-card-header">
-          <span class="section-icon">👑</span> Top Matches
-        </div>
-        <div class="countdown">
-          <span class="cdown-label">EVENT STARTS IN</span>
-          <div class="cdown-timer">
-            <div class="cdown-block"><span id="days">00</span><small>DAYS</small></div>
-            <div class="cdown-sep">:</div>
-            <div class="cdown-block"><span id="hours">00</span><small>HOURS</small></div>
-            <div class="cdown-sep">:</div>
-            <div class="cdown-block"><span id="mins">15</span><small>MINS</small></div>
-            <div class="cdown-sep">:</div>
-            <div class="cdown-block"><span id="secs">24</span><small>SEC</small></div>
-          </div>
-        </div>
-        <div class="bottom-match">
-          <span class="league-sm">🇮🇹 Italy - Serie A</span>
-          <span class="time-sm">Today, 19:30</span>
-        </div>
-        <div class="bottom-match-teams">
-          <div class="bteam">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Sassuolo_Calcio_Logo_2013.svg/150px-Sassuolo_Calcio_Logo_2013.svg.png" alt="" class="team-logo-sm">
-            <span>Sassuolo Calcio</span>
-          </div>
-          <span class="vs-sm">VS</span>
-          <div class="bteam">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/AC_Monza_logo.svg/150px-AC_Monza_logo.svg.png" alt="" class="team-logo-sm">
-            <span>AC Monza</span>
-          </div>
-        </div>
-        <div class="bottom-odds-row">
-          <button class="bod-btn active">2.1</button>
-          <button class="bod-btn">3.8</button>
-          <button class="bod-btn">3.2</button>
-        </div>
-        <div class="stake-row">
-          <button class="stake-btn">$10</button>
-          <button class="stake-btn">10</button>
-          <button class="stake-btn">100</button>
-          <button class="stake-btn">1000</button>
-          <button class="stake-btn">10000</button>
-        </div>
-        <button class="place-bet-btn">Place bet</button>
-        <a href="#" class="go-link">Go to event →</a>
-      </div>
-
-      <!-- Hot Combos -->
-      <div class="bottom-card">
-        <div class="bottom-card-header fire">
-          🔥 Hot Combos
-        </div>
-        <div class="combo-list">
-          <div class="combo-item">
-            <div class="combo-match">
-              <span class="combo-team">Sassuolo Calcio</span>
-              <small>Sassuolo Calcio vs AC Monza</small>
-            </div>
-            <span class="combo-odd">2.1</span>
-          </div>
-          <div class="combo-item">
-            <div class="combo-match">
-              <span class="combo-team">RC Celta de Vigo</span>
-              <small>UD Las Palmas vs RC Celta de Vigo</small>
-            </div>
-            <span class="combo-odd">2.65</span>
-          </div>
-          <div class="combo-item">
-            <div class="combo-match">
-              <span class="combo-team">ACF Fiorentina</span>
-              <small>ACF Fiorentina vs Cagliari Calcio</small>
-            </div>
-            <span class="combo-odd">2.13</span>
-          </div>
-        </div>
-        <div class="combo-footer">
-          <div class="combo-boost">+1/8 Comboboost</div>
-          <div class="stake-row small">
-            <button class="stake-btn">$10</button>
-            <button class="stake-btn">10</button>
-            <button class="stake-btn">100</button>
-            <button class="stake-btn">1000</button>
-            <button class="stake-btn">10000</button>
-          </div>
-          <div class="combo-stats">
-            <span>Total Odds: <strong>20.447</strong></span>
-            <span class="green">+1.15</span>
-          </div>
-          <div class="potential-win">
-            POTENTIAL WIN: <strong>204.67 $</strong>
-          </div>
-        </div>
-        <button class="place-bet-btn">Place bet</button>
-        <a href="#" class="go-link">Go to events →</a>
-      </div>
-
-      <!-- Top Outright -->
-      <div class="bottom-card">
-        <div class="bottom-card-header green">
-          🏆 Top Outright
-        </div>
-        <div class="outright-tabs">
-          <button class="out-tab">⚽</button>
-          <button class="out-tab active">🏀</button>
-          <button class="out-tab">🎾</button>
-          <button class="out-tab">🥊</button>
-        </div>
-        <div class="outright-label">Oct 6, 22:00<br><strong>LIGA1 WINNER</strong></div>
-        <div class="outright-list">
-          <div class="outright-item"><span>Paris Saint Germain</span><span class="out-odd">1.21</span></div>
-          <div class="outright-item"><span>AS Monaco</span><span class="out-odd">13.0</span></div>
-          <div class="outright-item"><span>Olympique Marseille</span><span class="out-odd">14.7</span></div>
-          <div class="outright-item"><span>OGC Nice</span><span class="out-odd">18.1</span></div>
-          <div class="outright-item"><span>Lille OSC</span><span class="out-odd">32.0</span></div>
-          <div class="outright-item"><span>Stade Rennes</span><span class="out-odd">60.0</span></div>
-          <div class="outright-item"><span>Stade Reims</span><span class="out-odd">110.0</span></div>
-          <div class="outright-item"><span>RC Lens</span><span class="out-odd">160.0</span></div>
-          <div class="outright-item"><span>Stade Brest 29</span><span class="out-odd">160.0</span></div>
-        </div>
-        <a href="#" class="go-link">Go to Outright →</a>
-      </div>
+  <!-- Registration (guest) -->
+  <div id="regPanel">
+    <div style="padding:12px;border-bottom:1px solid var(--border)">
+      <div style="font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:10px">Registration</div>
+      <div class="form-group"><label class="form-label">👤 Username</label><input class="form-input" id="sbUser" placeholder="Username"></div>
+      <div class="form-group"><label class="form-label">✉️ E-Mail</label><input class="form-input" id="sbEmail" type="email" placeholder="youremail@gmail.com"></div>
+      <div class="form-group"><label class="form-label">🔒 Password</label><input class="form-input" id="sbPass" type="password" placeholder="••••••••"></div>
+      <p class="form-terms">Site protégé par reCAPTCHA. <a href="#">Confidentialité</a> et <a href="#">Conditions</a>.</p>
+      <button class="btn-auth" onclick="quickRegister()">Register</button>
     </div>
+  </div>
 
-  </main>
-
-  <!-- RIGHT SIDEBAR -->
-  <aside class="sidebar-right">
-
-    <!-- Chat -->
-    <div class="chat-panel">
-      <div class="chat-header">
-        <span>💬 Chat</span>
-        <span class="chat-count">– 200</span>
-      </div>
-      <div class="chat-messages" id="chatMessages">
-        <div class="chat-msg">
-          <div class="chat-user">Robert <span class="chat-time">00:15</span></div>
-          <div class="chat-bubble">I just won $200 right now, is it possible?!</div>
-        </div>
-        <div class="chat-msg">
-          <div class="chat-user green-user">Koko <span class="chat-time">00:15</span></div>
-          <div class="chat-bubble">😊😊</div>
-        </div>
-        <div class="chat-msg">
-          <div class="chat-user">Riko <span class="chat-time">00:14</span></div>
-          <div class="chat-bubble">haaah, guys, it's easy just trust</div>
-        </div>
-        <div class="chat-msg">
-          <div class="chat-user orange-user">The Cat <span class="chat-time">00:14</span></div>
-          <div class="chat-bubble">I also want to! Tell me where!</div>
-        </div>
-        <div class="chat-msg">
-          <div class="chat-user">Bob <span class="chat-time">00:14</span></div>
-          <div class="chat-bubble">Just bet! It's a movie 🎬</div>
-        </div>
-        <div class="chat-msg">
-          <div class="chat-user purple-user">The Cat <span class="chat-time">00:14</span></div>
-          <div class="chat-bubble">It's a secret 😉</div>
-        </div>
-      </div>
-      <button class="btn-login-chat">Login to chat</button>
+  <!-- Betslip -->
+  <div class="betslip">
+    <div class="bs-tabs">
+      <button class="bst active" onclick="setBsTab(this)">Bet Slip <span id="slipCount" style="background:var(--red);color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;margin-left:4px;display:none">0</span></button>
+      <button class="bst" onclick="setBsTab(this);showBetHistory()">My Bets</button>
     </div>
-
-    <!-- Registration -->
-    <div class="reg-panel">
-      <h3 class="reg-title">Registration</h3>
-      <div class="reg-form">
-        <div class="reg-field">
-          <label>👤 Username</label>
-          <input type="text" placeholder="Username" class="reg-input">
-        </div>
-        <div class="reg-field">
-          <label>✉️ E-Mail</label>
-          <input type="email" placeholder="youremail@gmail.com" class="reg-input">
-        </div>
-        <div class="reg-field">
-          <label>🔒 Password</label>
-          <input type="password" placeholder="••••••••" class="reg-input">
-        </div>
-        <p class="reg-terms">This site is protected by reCAPTCHA and the Google <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a> apply.</p>
-        <button class="btn-register">Register</button>
-      </div>
+    <div class="bs-subs">
+      <button class="bss active" onclick="setBsSub(this)">Single</button>
+      <button class="bss" onclick="setBsSub(this)">Multibet</button>
     </div>
-
-    <!-- Bet Slip -->
-    <div class="betslip-panel">
-      <div class="betslip-tabs">
-        <button class="bs-tab active">Bet Slip</button>
-        <button class="bs-tab">My Bets</button>
-      </div>
-      <div class="bs-subtabs">
-        <button class="bs-sub active">Single</button>
-        <button class="bs-sub">Multibet</button>
-      </div>
-
-      <div class="bs-match">
-        <div class="bs-league">52mins, 2nd half</div>
-        <div class="bs-teams">Fulham FC vs Chelsea FC</div>
-        <div class="bs-selection">Handicap U21 Dandorong Thunder, SC U21 (+1.5) <span class="bs-odd">12.1</span></div>
-      </div>
-
-      <div class="bs-bet-detail">
-        <div class="bs-detail-row">
-          <span>Handicap U21 Dandorong<br>Thunder, SC U21 (+1.5)</span>
-          <span class="bs-odd-big">12.3</span>
-          <button class="bs-remove">✕</button>
-        </div>
-      </div>
-
+    <div id="betslipContent">
+      <div class="bs-empty" id="betslipEmpty">Sélectionnez des cotes pour parier</div>
+      <div class="bs-sel-list" id="betslipSelections"></div>
+    </div>
+    <div class="bs-footer">
       <div class="bs-stake-row">
-        <label class="bs-label">€</label>
-        <input type="number" value="100" class="bs-stake-input">
+        <span class="bs-lbl">€</span>
+        <input class="bs-inp" id="stakeInput" type="number" value="10" min="1" oninput="updateBetslipCalc()">
       </div>
-
-      <button class="btn-bet" onclick="placeBet()">Bet</button>
-
-      <div class="bs-potential">
-        Possible win of <strong>€921.12</strong>
-      </div>
-
-      <div class="bs-quick-stakes">
-        <button class="qs-btn">€300</button>
-        <button class="qs-btn active">€100</button>
-        <button class="qs-btn">€50</button>
-      </div>
-    </div>
-
-    <!-- Mobile App -->
-    <div class="app-panel">
-      <div class="app-logo">⚡ Betmart</div>
-      <div class="app-subtitle">MOBILE APPLICATION</div>
-      <button class="btn-download ios">
-        🍎 Free download
-      </button>
-      <button class="btn-download android">
-        🤖 Free download
-      </button>
-    </div>
-
-  </aside>
-</div>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-grid">
-    <div class="footer-col">
-      <h5>Sport</h5>
-      <ul>
-        <li>Live Events</li>
-        <li>Betting</li>
-        <li>Esports</li>
-        <li>Promotions</li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Casino</h5>
-      <ul>
-        <li>Slots</li>
-        <li>Live Casino</li>
-        <li>Bitcoin Games</li>
-        <li>Blackjack</li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Support</h5>
-      <ul>
-        <li>Help Center</li>
-        <li>User Agreement</li>
-        <li>Privacy Policy</li>
-        <li>Gamble Aware</li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>No Crypto?</h5>
-      <ul>
-        <li>Buy Bitcoin</li>
-        <li>Buy Ethereum</li>
-        <li>Buy Litecoin</li>
-        <li>Buy Ripple</li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Accepted Cryptocurrencies</h5>
-      <div class="crypto-icons">
-        <span class="ci">₿</span><span class="ci">Ξ</span><span class="ci">✕</span>
-        <span class="ci">◎</span><span class="ci">Ł</span><span class="ci">₳</span>
-        <span class="ci">🔷</span><span class="ci">💎</span>
-      </div>
-    </div>
-    <div class="footer-col">
-      <h5>Social</h5>
-      <div class="social-icons">
-        <span class="si">✈️</span><span class="si">🐦</span>
-        <span class="si">💬</span><span class="si">📺</span>
-        <span class="si">📘</span><span class="si">📷</span>
+      <button class="btn-bet-main" id="btnBetMain" onclick="placeBet()">Bet</button>
+      <div class="bs-potential">Gain potentiel: <strong id="potentialWin">€0.00</strong></div>
+      <div class="bs-qstakes">
+        <button class="qs" onclick="setStakeQs(this,'5')">€5</button>
+        <button class="qs" onclick="setStakeQs(this,'10')">€10</button>
+        <button class="qs" onclick="setStakeQs(this,'25')">€25</button>
+        <button class="qs" onclick="setStakeQs(this,'50')">€50</button>
+        <button class="qs" onclick="setStakeQs(this,'100')">€100</button>
       </div>
     </div>
   </div>
-  <div class="footer-bottom">
-    <p class="footer-copy">© 2025 Betmart. All rights reserved. 18+ Gamble Responsibly.</p>
-    <div class="footer-payments">
-      <span class="pay-badge">NETELLER</span>
-      <span class="pay-badge">Yandex</span>
-      <span class="pay-badge">Skrill</span>
-      <span class="pay-badge">Mastercard</span>
-      <span class="pay-badge">VISA</span>
+
+  <!-- App panel -->
+  <div class="app-panel">
+    <div class="app-logo">⚡ Betmart</div>
+    <div class="app-sub">MOBILE APPLICATION</div>
+    <button class="btn-dl ios">🍎 Free download</button>
+    <button class="btn-dl and">🤖 Free download</button>
+  </div>
+
+</aside>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="foot-grid">
+    <div class="fc"><h5>Sport</h5><ul><li>Live Events</li><li>Betting</li><li>Esports</li><li>Promotions</li></ul></div>
+    <div class="fc"><h5>Casino</h5><ul><li>Slots</li><li>Live Casino</li><li>Bitcoin Games</li><li>Blackjack</li></ul></div>
+    <div class="fc"><h5>Support</h5><ul><li>Help Center</li><li>User Agreement</li><li>Privacy Policy</li><li>Gamble Aware</li></ul></div>
+    <div class="fc"><h5>No Crypto?</h5><ul><li>Buy Bitcoin</li><li>Buy Ethereum</li><li>Buy Litecoin</li><li>Buy Ripple</li></ul></div>
+    <div class="fc"><h5>Crypto</h5><div class="crypto-ic"><span class="cic">₿</span><span class="cic">Ξ</span><span class="cic">✕</span><span class="cic">◎</span><span class="cic">Ł</span><span class="cic">₳</span><span class="cic">🔷</span><span class="cic">💎</span></div></div>
+    <div class="fc"><h5>Social</h5><div class="social-ic"><span class="sic">✈️</span><span class="sic">🐦</span><span class="sic">💬</span><span class="sic">📺</span><span class="sic">📘</span><span class="sic">📷</span></div></div>
+  </div>
+  <div class="foot-bot">
+    <p class="foot-copy">© 2025 Betmart. All rights reserved. 18+ | Gamble Responsibly.</p>
+    <div class="foot-pays">
+      <span class="pay-b">NETELLER</span><span class="pay-b">Yandex</span><span class="pay-b">Skrill</span><span class="pay-b">Mastercard</span><span class="pay-b">VISA</span>
     </div>
   </div>
 </footer>
 
-<script src="app.js"></script>
+<!-- ===================== AUTH MODAL ===================== -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-hdr">
+      <span class="modal-title">⚡ Betmart</span>
+      <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab" id="registerTab" onclick="switchAuthTab('register')">Register</button>
+      </div>
+      <div id="authErr" class="modal-err"></div>
+
+      <!-- Login form -->
+      <div id="loginForm">
+        <div class="form-group"><label class="form-label">Email ou Username</label><input class="form-input" id="loginEmail" type="text" placeholder="Email ou nom d'utilisateur"></div>
+        <div class="form-group"><label class="form-label">Mot de passe</label><input class="form-input" id="loginPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+        <a class="form-link" href="#" onclick="showForgot()">Mot de passe oublié?</a>
+        <div style="margin-top:12px"><button class="btn-auth" onclick="doLogin()">Se connecter</button></div>
+        <div class="form-or">ou</div>
+        <div class="social-login">
+          <button class="btn-social" onclick="socialLogin('Google')">🔴 Google</button>
+          <button class="btn-social" onclick="socialLogin('Facebook')">🔵 Facebook</button>
+          <button class="btn-social" onclick="socialLogin('Telegram')">💬 Telegram</button>
+        </div>
+      </div>
+
+      <!-- Register form -->
+      <div id="registerForm" style="display:none">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Prénom</label><input class="form-input" id="regFirst" placeholder="Jean"></div>
+          <div class="form-group"><label class="form-label">Nom</label><input class="form-input" id="regLast" placeholder="Dupont"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Username</label><input class="form-input" id="regUser" placeholder="jeandupont123"></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="regEmail" type="email" placeholder="jean@example.com"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Mot de passe</label><input class="form-input" id="regPass" type="password" placeholder="••••••••"></div>
+          <div class="form-group"><label class="form-label">Confirmer</label><input class="form-input" id="regPass2" type="password" placeholder="••••••••"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Date de naissance</label><input class="form-input" id="regDob" type="date"></div>
+        <div class="form-group"><label class="form-label">Pays</label>
+          <select class="form-input" id="regCountry">
+            <option>France</option><option>Belgique</option><option>Suisse</option><option>Canada</option><option>Madagascar</option><option>Maroc</option><option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Code promo (optionnel)</label><input class="form-input" id="regPromo" placeholder="BONUS100"></div>
+        <p class="form-terms">En créant un compte, j'accepte les <a href="#">Conditions d'utilisation</a> et la <a href="#">Politique de confidentialité</a>. Je certifie avoir 18 ans ou plus.</p>
+        <button class="btn-auth" onclick="doRegister()">Créer mon compte</button>
+      </div>
+
+      <!-- Forgot password -->
+      <div id="forgotForm" style="display:none">
+        <p style="font-size:12px;color:var(--t2);margin-bottom:14px">Entrez votre email pour réinitialiser votre mot de passe.</p>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="forgotEmail" type="email" placeholder="votre@email.com"></div>
+        <button class="btn-auth" onclick="doForgot()">Envoyer le lien</button>
+        <a class="form-link" href="#" onclick="switchAuthTab('login')">← Retour au login</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== DEPOSIT MODAL ===================== -->
+<div class="modal-overlay" id="depositModal">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-hdr">
+      <span class="modal-title">💳 Déposer des fonds</span>
+      <button class="modal-close" onclick="closeModal('depositModal')">✕</button>
+    </div>
+    <div class="modal-body" id="depositBody">
+      <div class="pay-methods">
+        <div class="pay-method active" onclick="selectPayMethod(this,'card')"><div class="pm-icon">💳</div><div class="pm-name">Carte bancaire</div></div>
+        <div class="pay-method" onclick="selectPayMethod(this,'paypal')"><div class="pm-icon">🅿️</div><div class="pm-name">PayPal</div></div>
+        <div class="pay-method" onclick="selectPayMethod(this,'skrill')"><div class="pm-icon">💜</div><div class="pm-name">Skrill</div></div>
+        <div class="pay-method" onclick="selectPayMethod(this,'neteller')"><div class="pm-icon">🌐</div><div class="pm-name">Neteller</div></div>
+        <div class="pay-method" onclick="selectPayMethod(this,'bitcoin')"><div class="pm-icon">₿</div><div class="pm-name">Bitcoin</div></div>
+        <div class="pay-method" onclick="selectPayMethod(this,'ethereum')"><div class="pm-icon">Ξ</div><div class="pm-name">Ethereum</div></div>
+      </div>
+
+      <div class="amount-btns">
+        <button class="amt-btn" onclick="setDepAmount(this,'10')">€10</button>
+        <button class="amt-btn" onclick="setDepAmount(this,'25')">€25</button>
+        <button class="amt-btn active" onclick="setDepAmount(this,'50')">€50</button>
+        <button class="amt-btn" onclick="setDepAmount(this,'100')">€100</button>
+        <button class="amt-btn" onclick="setDepAmount(this,'200')">€200</button>
+        <button class="amt-btn" onclick="setDepAmount(this,'500')">€500</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Montant personnalisé (€)</label>
+        <input class="form-input" id="depAmount" type="number" value="50" min="5" placeholder="Montant minimum: €5">
+      </div>
+
+      <!-- Card details -->
+      <div class="pay-detail show" id="payCard">
+        <div class="card-preview">
+          <div class="card-chip"></div>
+          <div class="card-num" id="cardNumDisplay">•••• •••• •••• ••••</div>
+          <div class="card-info">
+            <div><div style="font-size:9px;opacity:.5;margin-bottom:2px">TITULAIRE</div><span id="cardNameDisplay">VOTRE NOM</span></div>
+            <div><div style="font-size:9px;opacity:.5;margin-bottom:2px">EXPIRATION</div><span id="cardExpDisplay">MM/AA</span></div>
+            <div class="card-logo">VISA</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="grid-column:1/-1"><label class="form-label">Numéro de carte</label><input class="form-input" id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Titulaire</label><input class="form-input" id="cardName" placeholder="Jean Dupont" oninput="document.getElementById('cardNameDisplay').textContent=this.value.toUpperCase()||'VOTRE NOM'"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Expiration</label><input class="form-input" id="cardExp" placeholder="MM/AA" maxlength="5" oninput="formatExp(this)"></div>
+          <div class="form-group"><label class="form-label">CVV</label><input class="form-input" id="cardCvv" placeholder="•••" maxlength="4" type="password"></div>
+        </div>
+      </div>
+
+      <!-- PayPal/Skrill/Neteller -->
+      <div class="pay-detail" id="payEmail">
+        <div class="form-group"><label class="form-label">Email du compte</label><input class="form-input" id="payEmailInput" type="email" placeholder="votre@paypal.com"></div>
+        <div class="form-group"><label class="form-label">Mot de passe</label><input class="form-input" id="payPassInput" type="password" placeholder="••••••••"></div>
+      </div>
+
+      <!-- Crypto -->
+      <div class="pay-detail" id="payCrypto">
+        <div class="crypto-pay">
+          <div class="qr-placeholder">📱</div>
+          <p style="font-size:11px;color:var(--t2);margin-bottom:6px">Envoyez exactement <strong id="cryptoAmount" style="color:var(--yellow)">0.0012 BTC</strong> à cette adresse:</p>
+          <div class="crypto-addr" onclick="copyAddress(this)" id="cryptoAddr">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</div>
+          <p style="font-size:10px;color:var(--t3)">Cliquez pour copier • Valide 30 min</p>
+        </div>
+      </div>
+
+      <button class="btn-pay" onclick="processDeposit()">💳 Confirmer le dépôt</button>
+    </div>
+
+    <!-- Success view -->
+    <div class="pay-success" id="depositSuccess" style="display:none;padding:28px 18px">
+      <div class="check">✅</div>
+      <h3>Dépôt réussi!</h3>
+      <p id="depositSuccessMsg">Votre solde a été mis à jour.</p>
+      <button class="btn-auth" style="margin-top:16px" onclick="closeModal('depositModal')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== WITHDRAW MODAL ===================== -->
+<div class="modal-overlay" id="withdrawModal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-hdr">
+      <span class="modal-title">💸 Retrait</span>
+      <button class="modal-close" onclick="closeModal('withdrawModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="withdraw-info">
+        <div><div class="wi-label">Solde disponible</div><div class="wi-val" id="withdrawBalance">€0.00</div></div>
+        <span style="font-size:20px">💰</span>
+      </div>
+      <div class="pay-methods" style="grid-template-columns:repeat(3,1fr)">
+        <div class="pay-method active" onclick="selectPayMethod(this,'card')"><div class="pm-icon">💳</div><div class="pm-name">Carte</div></div>
+        <div class="pay-method" onclick="selectPayMethod(this,'paypal')"><div class="pm-icon">🅿️</div><div class="pm-name">PayPal</div></div>
+        <div class="pay-method" onclick="selectPayMethod(this,'bitcoin')"><div class="pm-icon">₿</div><div class="pm-name">Bitcoin</div></div>
+      </div>
+      <div class="form-group"><label class="form-label">Montant à retirer (€)</label><input class="form-input" id="withdrawAmount" type="number" placeholder="Minimum €10" min="10"></div>
+      <div class="form-group"><label class="form-label">IBAN / Compte</label><input class="form-input" id="withdrawIban" placeholder="FR76 3000 6000 0112 3456 7890 189"></div>
+      <div class="form-group"><label class="form-label">Nom du titulaire</label><input class="form-input" id="withdrawName" placeholder="Jean Dupont"></div>
+      <button class="btn-pay" onclick="processWithdraw()">💸 Demander le retrait</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HISTORY MODAL ===================== -->
+<div class="modal-overlay" id="historyModal">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-hdr">
+      <span class="modal-title">📋 Historique</span>
+      <button class="modal-close" onclick="closeModal('historyModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="hist-tabs">
+        <button class="ht active" onclick="setHistTab(this,'bets')">Paris</button>
+        <button class="ht" onclick="setHistTab(this,'transactions')">Transactions</button>
+      </div>
+      <div class="hist-list" id="historyBets"></div>
+      <div class="hist-list" id="historyTransactions" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TOAST ===================== -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  user: null,          // {username,email,balance}
+  betslip: [],         // [{match,pick,odd,id}]
+  bets: [],            // placed bets history
+  transactions: [],    // deposit/withdraw history
+  liveOddsInterv: null,
+  chatInterv: null,
+  countdownInterv: null,
+  heroSlideInterv: null,
+  currentSlide: 0,
+};
+
+// DEMO users
+const users = {
+  'admin': {username:'admin',email:'admin@betmart.com',password:'admin123',balance:5000},
+  'test':  {username:'test', email:'test@betmart.com', password:'test123', balance:250},
+};
+
+// Matches data
+const topMatches = [
+  {id:'m1',league:'🇮🇹 Italy - Serie A',time:'Today, 19:30',num:11,t1:'Sassuolo',t2:'AC Monza',
+   logo1:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Sassuolo_Calcio_Logo_2013.svg/150px-Sassuolo_Calcio_Logo_2013.svg.png',
+   logo2:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/AC_Monza_logo.svg/150px-AC_Monza_logo.svg.png',
+   o1:2.15,od:3.8,o2:3.1},
+  {id:'m2',league:'🇬🇧 England - Premier',time:'Today, 19:30',num:9,t1:'Fulham FC',t2:'Chelsea FC',
+   logo1:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Fulham_FC_%28shield%29.svg/150px-Fulham_FC_%28shield%29.svg.png',
+   logo2:'https://upload.wikimedia.org/wikipedia/en/thumb/c/cc/Chelsea_FC.svg/150px-Chelsea_FC.svg.png',
+   o1:2.15,od:3.8,o2:3.1},
+  {id:'m3',league:'🇪🇸 Spain - La Liga',time:'Today, 21:00',num:14,t1:'UD Las Palmas',t2:'RC Celta de Vigo',
+   logo1:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Escudo_UD_Las_Palmas.svg/150px-Escudo_UD_Las_Palmas.svg.png',
+   logo2:'https://upload.wikimedia.org/wikipedia/en/thumb/6/6e/RC_Celta_de_Vigo_logo.svg/150px-RC_Celta_de_Vigo_logo.svg.png',
+   o1:2.8,od:3.2,o2:2.5},
+];
+
+const liveMatches = [
+  {id:'l1',league:'🇮🇹 Italy - Serie A',time:'Today, 19:30',num:11,t1:'Sassuolo',t2:'AC Monza',s1:0,s2:0,half:'1st half',
+   logo1:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Sassuolo_Calcio_Logo_2013.svg/150px-Sassuolo_Calcio_Logo_2013.svg.png',
+   logo2:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/AC_Monza_logo.svg/150px-AC_Monza_logo.svg.png',
+   o1:1.77,od:3.4,o2:5.0},
+  {id:'l2',league:'🇮🇹 Italy - Serie A',time:'Today, 18:30',num:7,t1:'Tarino FC',t2:'Hellas Verona',s1:0,s2:0,half:'1st half',
+   logo1:'https://upload.wikimedia.org/wikipedia/en/thumb/d/d2/Torino_FC_Logo.svg/150px-Torino_FC_Logo.svg.png',
+   logo2:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Hellas_Verona_FC_Logo_%282020%29.svg/150px-Hellas_Verona_FC_Logo_%282020%29.svg.png',
+   o1:1.77,od:3.4,o2:5.0},
+  {id:'l3',league:'🇮🇹 Italy - Serie A',time:'Today, 22:30',num:5,t1:'AFC Fiorentina',t2:'Cagliari Calcio',s1:1,s2:0,half:'1st half',
+   logo1:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/AFC_Fiorentina_logo.svg/150px-AFC_Fiorentina_logo.svg.png',
+   logo2:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Cagliari_Calcio_1920.svg/150px-Cagliari_Calcio_1920.svg.png',
+   o1:3.27,od:3.4,o2:3.1},
+];
+
+const upcomingMatches = [
+  {id:'u1',league:'nfl',badge:'🏈 USA-NFL',time:'In 2 days, 03:15',t1:'Washington',t2:'Chicago Bears',e1:'🏈',e2:'🐻',o1:1.4,o2:2.95},
+  {id:'u2',league:'nfl',badge:'🏈 USA-NFL',time:'In 2 days, 03:15',t1:'Buffalo Bills',t2:'Jacksonville',e1:'🦬',e2:'🐆',o1:1.4,o2:2.96},
+  {id:'u3',league:'epl',badge:'⚽ England-Premier',time:'Oct, 16:40',t1:'Fulham FC',t2:'Tottenham',e1:'⚽',e2:'⚽',o1:1.34,o2:2.95},
+];
+
+// ============================================================
+// RENDER MATCHES
+// ============================================================
+function renderMatch(m, isLive=false){
+  const cls = isLive ? 'mcard live' : 'mcard';
+  const timeClass = isLive ? 'm-time live' : 'm-time';
+  const center = isLive
+    ? `<div class="vsbox"><span class="half">${m.half}</span></div>`
+    : `<div class="vsbox"><span class="vstxt">1×2</span></div>`;
+  const t1Score = isLive ? `<span class="lscore">${m.s1}</span>` : '';
+  const t2Score = isLive ? `<span class="lscore">${m.s2}</span>` : '';
+  return `<div class="${cls}" id="mc-${m.id}">
+    <div class="mcard-hdr">
+      <span class="m-league">${m.league}</span>
+      <span class="${timeClass}">${m.time}</span>
+      <span class="m-num">${m.num}</span>
+    </div>
+    <div class="mteams">
+      <div class="team">
+        <img src="${m.logo1}" class="tlogo" alt="" onerror="this.style.opacity=.3">
+        <span class="tname">${m.t1}</span>
+        ${t1Score}
+      </div>
+      ${center}
+      <div class="team">
+        <img src="${m.logo2}" class="tlogo" alt="" onerror="this.style.opacity=.3">
+        <span class="tname">${m.t2}</span>
+        ${t2Score}
+      </div>
+    </div>
+    <div class="modds">
+      <button class="obb" id="odd-${m.id}-1" onclick="toggleOdd('${m.id}','1','${m.t1}','${m.t1} vs ${m.t2}')">
+        <span style="overflow:hidden;text-overflow:ellipsis">${m.t1.split(' ')[0]}</span><span class="ov" id="ov-${m.id}-1">${m.o1.toFixed(2)}</span>
+      </button>
+      <button class="obb" id="odd-${m.id}-d" onclick="toggleOdd('${m.id}','d','Draw','${m.t1} vs ${m.t2}')">
+        draw<span class="ov" id="ov-${m.id}-d">${m.od.toFixed(2)}</span>
+      </button>
+      <button class="obb" id="odd-${m.id}-2" onclick="toggleOdd('${m.id}','2','${m.t2}','${m.t1} vs ${m.t2}')">
+        <span style="overflow:hidden;text-overflow:ellipsis">${m.t2.split(' ')[0]}</span><span class="ov" id="ov-${m.id}-2">${m.o2.toFixed(2)}</span>
+      </button>
+    </div>
+  </div>`;
+}
+
+function renderUpcoming(m){
+  const cls = m.league === 'nfl' ? 'nfl' : 'epl';
+  return `<div class="upcard">
+    <div class="up-hdr"><span class="lbadge ${cls}">${m.badge}</span><span class="up-time">${m.time}</span></div>
+    <div class="upteams">
+      <div class="upteam"><div class="ulogo">${m.e1}</div><span>${m.t1}</span></div>
+      <div class="upvs">VS</div>
+      <div class="upteam"><div class="ulogo">${m.e2}</div><span>${m.t2}</span></div>
+    </div>
+    <div class="uodds">
+      <button class="uobb" onclick="toggleOdd('${m.id}','1','${m.t1}','${m.t1} vs ${m.t2}')">
+        <span>${m.t1.split(' ')[0]}</span><span>${m.o1}</span>
+      </button>
+      <button class="uobb" onclick="toggleOdd('${m.id}','2','${m.t2}','${m.t1} vs ${m.t2}')">
+        <span>${m.t2.split(' ')[0]}</span><span>${m.o2}</span>
+      </button>
+    </div>
+  </div>`;
+}
+
+function initMatches(){
+  document.getElementById('topMatchesGrid').innerHTML = topMatches.map(m=>renderMatch(m)).join('');
+  document.getElementById('liveMatchesGrid').innerHTML = liveMatches.map(m=>renderMatch(m,true)).join('');
+  document.getElementById('upcomingGrid').innerHTML = upcomingMatches.map(m=>renderUpcoming(m)).join('');
+  animateCards();
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function setTab(btn, sel){
+  const container = btn.closest('.tabs');
+  if(!container) return;
+  container.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setOt(btn){
+  document.querySelectorAll('.ot').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setBsTab(btn){
+  document.querySelectorAll('.bst').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setBsSub(btn){
+  document.querySelectorAll('.bss').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setActiveSport(btn){
+  document.querySelectorAll('.sib').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setHistTab(btn, tab){
+  document.querySelectorAll('.ht').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('historyBets').style.display = tab==='bets'?'flex':'none';
+  document.getElementById('historyTransactions').style.display = tab==='transactions'?'flex':'none';
+}
+
+// ============================================================
+// BETSLIP
+// ============================================================
+function toggleOdd(matchId, oddType, pick, matchName){
+  const existing = state.betslip.findIndex(b=>b.matchId===matchId && b.oddType===oddType);
+  const sameMatch = state.betslip.findIndex(b=>b.matchId===matchId);
+
+  if(existing !== -1){
+    // Remove
+    state.betslip.splice(existing,1);
+    document.getElementById(`odd-${matchId}-${oddType}`)?.classList.remove('sel');
+  } else {
+    // Remove same match if exists
+    if(sameMatch !== -1){
+      const old = state.betslip[sameMatch];
+      document.getElementById(`odd-${old.matchId}-${old.oddType}`)?.classList.remove('sel');
+      state.betslip.splice(sameMatch,1);
+    }
+    const oddEl = document.getElementById(`ov-${matchId}-${oddType}`);
+    const odd = oddEl ? parseFloat(oddEl.textContent) : 2.0;
+    state.betslip.push({matchId, oddType, pick, matchName, odd, id: Date.now()});
+    document.getElementById(`odd-${matchId}-${oddType}`)?.classList.add('sel');
+    // Flash
+    const btn = document.getElementById(`odd-${matchId}-${oddType}`);
+    if(btn){ btn.style.transform='scale(1.07)'; setTimeout(()=>btn.style.transform='',150); }
+  }
+  renderBetslip();
+}
+
+function addOutrightToBetslip(el, team, odd){
+  const existing = state.betslip.findIndex(b=>b.matchId==='outright-'+team);
+  if(existing !== -1){
+    state.betslip.splice(existing,1);
+    el.style.borderColor=''; el.style.background='';
+  } else {
+    state.betslip.push({matchId:'outright-'+team, oddType:'w', pick:team, matchName:'Liga1 Winner', odd:parseFloat(odd), id:Date.now()});
+    el.style.borderColor='var(--yellow)'; el.style.background='rgba(245,197,24,.08)';
+    toast('✅ Ajouté au betslip');
+  }
+  renderBetslip();
+}
+
+function selectBottomOdd(btn, odd, match, pick){
+  document.querySelectorAll('.bodb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function renderBetslip(){
+  const empty = document.getElementById('betslipEmpty');
+  const list = document.getElementById('betslipSelections');
+  const count = document.getElementById('slipCount');
+  const n = state.betslip.length;
+  count.textContent = n;
+  count.style.display = n > 0 ? 'inline' : 'none';
+
+  if(n === 0){
+    empty.style.display='block'; list.innerHTML='';
+    document.getElementById('potentialWin').textContent='€0.00';
+    return;
+  }
+  empty.style.display='none';
+  list.innerHTML = state.betslip.map(b=>`
+    <div class="bs-sel-item">
+      <div class="bs-league">${b.matchName}</div>
+      <div class="bs-teams">${b.pick}</div>
+      <div class="bs-pick"><span>Cote</span><span class="bs-odd">${b.odd.toFixed(2)}</span></div>
+      <button class="bs-rm" onclick="removeBetslipItem('${b.matchId}','${b.oddType}')">✕</button>
+    </div>`).join('');
+  updateBetslipCalc();
+}
+
+function removeBetslipItem(matchId, oddType){
+  const idx = state.betslip.findIndex(b=>b.matchId===matchId && b.oddType===oddType);
+  if(idx !== -1){
+    const b = state.betslip[idx];
+    document.getElementById(`odd-${b.matchId}-${b.oddType}`)?.classList.remove('sel');
+    state.betslip.splice(idx,1);
+  }
+  renderBetslip();
+}
+
+function updateBetslipCalc(){
+  if(!state.betslip.length) return;
+  const stake = parseFloat(document.getElementById('stakeInput').value)||0;
+  const totalOdd = state.betslip.reduce((acc,b)=>acc*b.odd,1);
+  const win = (stake * totalOdd).toFixed(2);
+  document.getElementById('potentialWin').textContent = `€${win}`;
+}
+
+function setStake(val){
+  document.getElementById('stakeInput').value = val;
+  updateBetslipCalc();
+}
+function setStakeQs(btn, val){
+  document.querySelectorAll('.qs').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  setStake(parseFloat(val));
+}
+
+function placeBet(){
+  if(!state.user){ toast('⚠️ Connectez-vous pour parier','err'); openModal('authModal'); return; }
+  if(!state.betslip.length){ toast('⚠️ Ajoutez des cotes au betslip','err'); return; }
+  const stake = parseFloat(document.getElementById('stakeInput').value)||0;
+  if(stake <= 0){ toast('⚠️ Mise invalide','err'); return; }
+  if(state.user.balance < stake){ toast('⚠️ Solde insuffisant – veuillez déposer','err'); openModal('depositModal'); return; }
+
+  const totalOdd = state.betslip.reduce((acc,b)=>acc*b.odd,1);
+  const potWin = parseFloat((stake * totalOdd).toFixed(2));
+
+  // Simulate result (random win/loss)
+  const won = Math.random() > 0.6;
+  const matches = state.betslip.map(b=>b.matchName+' - '+b.pick).join(', ');
+
+  state.user.balance -= stake;
+  if(won) state.user.balance += potWin;
+  state.user.balance = parseFloat(state.user.balance.toFixed(2));
+
+  state.bets.unshift({
+    id: 'BET-'+Date.now(),
+    matches, stake, odd:totalOdd.toFixed(2),
+    potWin, result: won ? 'win' : 'loss',
+    won: won ? potWin : 0,
+    date: new Date().toLocaleString('fr'),
+  });
+
+  // Clear betslip
+  state.betslip.forEach(b=>{
+    document.getElementById(`odd-${b.matchId}-${b.oddType}`)?.classList.remove('sel');
+  });
+  state.betslip = [];
+  renderBetslip();
+  updateUserUI();
+
+  if(won){
+    toast(`🎉 Pari gagné! +€${potWin}`);
+  } else {
+    toast(`✅ Pari enregistré! Stake: €${stake}`,'info');
+  }
+}
+
+function quickBet(){
+  if(!state.user){ toast('⚠️ Connectez-vous pour parier','err'); openModal('authModal'); return; }
+  const stake = parseFloat(document.getElementById('stakeInput').value)||10;
+  if(state.user.balance < stake){ toast('⚠️ Solde insuffisant','err'); openModal('depositModal'); return; }
+  state.user.balance = parseFloat((state.user.balance - stake + (Math.random()>0.5 ? stake*2.1 : 0)).toFixed(2));
+  state.bets.unshift({id:'BET-'+Date.now(),matches:'Sassuolo vs AC Monza',stake,odd:'2.1',potWin:stake*2.1,result:Math.random()>0.5?'win':'loss',date:new Date().toLocaleString('fr')});
+  updateUserUI();
+  toast('✅ Pari enregistré!','info');
+}
+
+function showBetHistory(){
+  if(state.user) openModal('historyModal');
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+function switchAuthTab(tab){
+  document.getElementById('loginForm').style.display = tab==='login'?'block':'none';
+  document.getElementById('registerForm').style.display = tab==='register'?'block':'none';
+  document.getElementById('forgotForm').style.display = 'none';
+  document.getElementById('loginTab').classList.toggle('active', tab==='login');
+  document.getElementById('registerTab').classList.toggle('active', tab==='register');
+  document.getElementById('authErr').classList.remove('show');
+}
+
+function showForgot(){ document.getElementById('loginForm').style.display='none'; document.getElementById('forgotForm').style.display='block'; }
+
+function showAuthErr(msg){ const e=document.getElementById('authErr'); e.textContent=msg; e.classList.add('show'); }
+
+function doLogin(){
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if(!email || !pass){ showAuthErr('Veuillez remplir tous les champs'); return; }
+
+  // Find user by username or email
+  let found = Object.values(users).find(u=>u.email===email || u.username===email);
+  if(!found || found.password !== pass){ showAuthErr('Email/username ou mot de passe incorrect'); return; }
+
+  loginUser(found);
+  closeModal('authModal');
+  toast(`🎉 Bienvenue, ${found.username}!`);
+}
+
+function doRegister(){
+  const first=document.getElementById('regFirst').value.trim();
+  const last=document.getElementById('regLast').value.trim();
+  const user=document.getElementById('regUser').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const pass=document.getElementById('regPass').value;
+  const pass2=document.getElementById('regPass2').value;
+  const dob=document.getElementById('regDob').value;
+
+  if(!first||!last||!user||!email||!pass||!pass2||!dob){ showAuthErr('Veuillez remplir tous les champs obligatoires'); return; }
+  if(!email.includes('@')){ showAuthErr('Email invalide'); return; }
+  if(pass.length<6){ showAuthErr('Mot de passe minimum 6 caractères'); return; }
+  if(pass!==pass2){ showAuthErr('Les mots de passe ne correspondent pas'); return; }
+  if(users[user]){ showAuthErr('Ce nom d\'utilisateur existe déjà'); return; }
+
+  const newUser = {username:user, email, password:pass, balance:200}; // 200€ bonus
+  users[user] = newUser;
+  loginUser(newUser);
+  closeModal('authModal');
+  toast(`🎉 Compte créé! Bonus de bienvenue: €200`);
+}
+
+function doForgot(){
+  const email=document.getElementById('forgotEmail').value.trim();
+  if(!email||!email.includes('@')){ showAuthErr('Email invalide'); return; }
+  switchAuthTab('login');
+  toast('📧 Lien de réinitialisation envoyé!','info');
+}
+
+function socialLogin(provider){
+  const u = {username:provider+'User', email:provider.toLowerCase()+'@social.com', password:'', balance:100};
+  users[u.username] = u;
+  loginUser(u);
+  closeModal('authModal');
+  toast(`🎉 Connecté via ${provider}!`);
+}
+
+function loginUser(u){
+  state.user = u;
+  updateUserUI();
+  // Enable chat
+  document.getElementById('loginChatBtn').style.display='none';
+  document.getElementById('chatInputRow').style.display='flex';
+  document.getElementById('regPanel').style.display='none';
+}
+
+function logout(){
+  state.user = null;
+  closeDropdown();
+  document.getElementById('userActions').style.display='none';
+  document.getElementById('guestActions').style.display='flex';
+  document.getElementById('loginChatBtn').style.display='block';
+  document.getElementById('chatInputRow').style.display='none';
+  document.getElementById('regPanel').style.display='block';
+  toast('👋 Déconnecté avec succès','info');
+}
+
+function updateUserUI(){
+  if(!state.user) return;
+  const bal = `€${state.user.balance.toFixed(2)}`;
+  document.getElementById('guestActions').style.display='none';
+  document.getElementById('userActions').style.display='flex';
+  document.getElementById('navBalance').textContent = bal;
+  document.getElementById('pdBalance').textContent = bal;
+  document.getElementById('pdUsername').textContent = state.user.username;
+  document.getElementById('pdEmail').textContent = state.user.email;
+  document.getElementById('userAvatar').textContent = state.user.username[0].toUpperCase();
+  document.getElementById('withdrawBalance').textContent = bal;
+}
+
+function quickRegister(){
+  const user=document.getElementById('sbUser').value.trim();
+  const email=document.getElementById('sbEmail').value.trim();
+  const pass=document.getElementById('sbPass').value;
+  if(!user||!email||!pass){ toast('⚠️ Remplissez tous les champs','err'); return; }
+  if(!email.includes('@')){ toast('⚠️ Email invalide','err'); return; }
+  if(pass.length<6){ toast('⚠️ Mot de passe trop court','err'); return; }
+  const u={username:user,email,password:pass,balance:200};
+  users[user]=u; loginUser(u); closeModal('authModal');
+  toast(`🎉 Compte créé! Bonus: €200`);
+}
+
+// ============================================================
+// DEPOSIT
+// ============================================================
+let selectedPayMethod = 'card';
+let depositAmount = 50;
+
+function selectPayMethod(el, method){
+  const container = el.closest('.pay-methods');
+  container.querySelectorAll('.pay-method').forEach(e=>e.classList.remove('active'));
+  el.classList.add('active');
+  selectedPayMethod = method;
+
+  // Show/hide detail panels
+  ['payCard','payEmail','payCrypto'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.classList.remove('show');
+  });
+  if(method==='card'){ const e=document.getElementById('payCard'); if(e) e.classList.add('show'); }
+  else if(method==='paypal'||method==='skrill'||method==='neteller'){ const e=document.getElementById('payEmail'); if(e) e.classList.add('show'); }
+  else if(method==='bitcoin'||method==='ethereum'){
+    const e=document.getElementById('payCrypto'); if(e) e.classList.add('show');
+    // Update crypto amount
+    const btcAmt = (depositAmount/45000).toFixed(5);
+    const ethAmt = (depositAmount/3200).toFixed(5);
+    const amtEl = document.getElementById('cryptoAmount');
+    if(amtEl) amtEl.textContent = method==='bitcoin' ? `${btcAmt} BTC` : `${ethAmt} ETH`;
+    const addrEl = document.getElementById('cryptoAddr');
+    if(addrEl) addrEl.textContent = method==='bitcoin'
+      ? 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh'
+      : '0x742d35Cc6634C0532925a3b8D4C9C4D2e5Cd4e0';
+  }
+}
+
+function setDepAmount(btn, val){
+  document.querySelectorAll('.amt-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  depositAmount = parseFloat(val);
+  document.getElementById('depAmount').value = val;
+}
+
+function formatCard(inp){
+  let v = inp.value.replace(/\D/g,'').substring(0,16);
+  let formatted = v.match(/.{1,4}/g)?.join(' ')||v;
+  inp.value = formatted;
+  document.getElementById('cardNumDisplay').textContent = formatted||'•••• •••• •••• ••••';
+}
+function formatExp(inp){
+  let v = inp.value.replace(/\D/g,'');
+  if(v.length>=2) v = v.substring(0,2)+'/'+v.substring(2,4);
+  inp.value = v;
+  document.getElementById('cardExpDisplay').textContent = v||'MM/AA';
+}
+
+function processDeposit(){
+  if(!state.user){ toast('⚠️ Connectez-vous d\'abord','err'); closeModal('depositModal'); openModal('authModal'); return; }
+  const amount = parseFloat(document.getElementById('depAmount').value)||0;
+  if(amount < 5){ toast('⚠️ Montant minimum: €5','err'); return; }
+
+  if(selectedPayMethod==='card'){
+    const num = document.getElementById('cardNum').value.replace(/\s/g,'');
+    const name = document.getElementById('cardName').value;
+    const exp = document.getElementById('cardExp').value;
+    const cvv = document.getElementById('cardCvv').value;
+    if(num.length < 16 || !name || exp.length < 5 || cvv.length < 3){
+      toast('⚠️ Informations de carte incomplètes','err'); return;
+    }
+  } else if(selectedPayMethod==='paypal'||selectedPayMethod==='skrill'||selectedPayMethod==='neteller'){
+    const em = document.getElementById('payEmailInput')?.value;
+    if(!em||!em.includes('@')){ toast('⚠️ Email invalide','err'); return; }
+  }
+
+  // Simulate processing
+  const btn = document.querySelector('#depositModal .btn-pay');
+  if(btn){ btn.textContent='⏳ Traitement...'; btn.disabled=true; }
+  setTimeout(()=>{
+    state.user.balance = parseFloat((state.user.balance + amount).toFixed(2));
+    state.transactions.unshift({type:'deposit',method:selectedPayMethod,amount,date:new Date().toLocaleString('fr')});
+    updateUserUI();
+    // Show success
+    document.getElementById('depositBody').style.display='none';
+    document.getElementById('depositSuccess').style.display='block';
+    document.getElementById('depositSuccessMsg').textContent=`+€${amount} ajoutés à votre solde. Nouveau solde: €${state.user.balance}`;
+    if(btn){btn.textContent='💳 Confirmer le dépôt';btn.disabled=false;}
+    toast(`✅ Dépôt de €${amount} réussi!`);
+  }, 1800);
+}
+
+function copyAddress(el){
+  navigator.clipboard?.writeText(el.textContent).catch(()=>{});
+  toast('📋 Adresse copiée!','info');
+}
+
+// ============================================================
+// WITHDRAW
+// ============================================================
+function processWithdraw(){
+  if(!state.user){ toast('⚠️ Connectez-vous d\'abord','err'); return; }
+  const amount = parseFloat(document.getElementById('withdrawAmount').value)||0;
+  const iban = document.getElementById('withdrawIban').value.trim();
+  const name = document.getElementById('withdrawName').value.trim();
+  if(amount < 10){ toast('⚠️ Minimum de retrait: €10','err'); return; }
+  if(amount > state.user.balance){ toast('⚠️ Solde insuffisant','err'); return; }
+  if(!iban){ toast('⚠️ Renseignez votre IBAN','err'); return; }
+  if(!name){ toast('⚠️ Renseignez le nom du titulaire','err'); return; }
+
+  state.user.balance = parseFloat((state.user.balance - amount).toFixed(2));
+  state.transactions.unshift({type:'withdraw',method:'bank',amount:'-'+amount,date:new Date().toLocaleString('fr')});
+  updateUserUI();
+  closeModal('withdrawModal');
+  toast(`✅ Retrait de €${amount} demandé (1-3 jours ouvrés)`);
+}
+
+// ============================================================
+// HISTORY MODAL
+// ============================================================
+function openHistoryModal(){
+  renderHistory();
+  openModal('historyModal');
+}
+
+function renderHistory(){
+  const betsEl = document.getElementById('historyBets');
+  const txEl = document.getElementById('historyTransactions');
+
+  if(!state.bets.length){
+    betsEl.innerHTML='<div style="padding:20px;text-align:center;color:var(--t3)">Aucun pari pour le moment</div>';
+  } else {
+    betsEl.innerHTML = state.bets.map(b=>`
+      <div class="hist-item">
+        <div class="hi-left">
+          <div class="hi-match">${b.matches}</div>
+          <div class="hi-meta">Cote: ${b.odd} • Mise: €${b.stake} • ${b.date}</div>
+        </div>
+        <div class="hi-right">
+          <div class="hi-amount ${b.result}">${b.result==='win'?'+€'+b.won:'−€'+b.stake}</div>
+          <div class="hi-status ${b.result}">${b.result==='win'?'Gagné':'Perdu'}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  if(!state.transactions.length){
+    txEl.innerHTML='<div style="padding:20px;text-align:center;color:var(--t3)">Aucune transaction</div>';
+  } else {
+    txEl.innerHTML = state.transactions.map(t=>`
+      <div class="hist-item">
+        <div class="hi-left">
+          <div class="hi-match">${t.type==='deposit'?'💳 Dépôt':'💸 Retrait'} via ${t.method}</div>
+          <div class="hi-meta">${t.date}</div>
+        </div>
+        <div class="hi-right">
+          <div class="hi-amount ${t.type==='deposit'?'win':'loss'}">${t.type==='deposit'?'+':''}€${Math.abs(t.amount)}</div>
+          <div class="hi-status ${t.type==='deposit'?'win':'loss'}">${t.type==='deposit'?'Reçu':'Envoyé'}</div>
+        </div>
+      </div>`).join('');
+  }
+}
+
+// ============================================================
+// MODAL HELPERS
+// ============================================================
+function openModal(id){
+  document.getElementById(id).classList.add('open');
+  if(id==='depositModal'){
+    document.getElementById('depositBody').style.display='block';
+    document.getElementById('depositSuccess').style.display='none';
+  }
+  if(id==='historyModal') renderHistory();
+  if(id==='withdrawModal' && state.user){
+    document.getElementById('withdrawBalance').textContent=`€${state.user.balance.toFixed(2)}`;
+  }
+}
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(overlay=>{
+  overlay.addEventListener('click', e=>{ if(e.target===overlay) closeModal(overlay.id); });
+});
+
+// ============================================================
+// PROFILE DROPDOWN
+// ============================================================
+function toggleProfileDropdown(){
+  document.getElementById('profileDropdown').classList.toggle('open');
+}
+function closeDropdown(){ document.getElementById('profileDropdown').classList.remove('open'); }
+document.addEventListener('click', e=>{
+  const wrap = document.querySelector('.nav-profile-wrap');
+  if(wrap && !wrap.contains(e.target)) closeDropdown();
+});
+
+// ============================================================
+// CHAT
+// ============================================================
+const autoMsgs = [
+  {user:'Alex',c:'',msg:'Qui va gagner ce soir? 🤔'},
+  {user:'Maria',c:'g',msg:'Chelsea sans hésiter! 💪'},
+  {user:'Sam',c:'o',msg:'Je mise sur Sassuolo!'},
+  {user:'Pro99',c:'p',msg:'Mes cotes préférées sur Betmart 🔥'},
+  {user:'Kevin',c:'',msg:'Good luck everyone! 🍀'},
+  {user:'Luka',c:'g',msg:'Gagné €500 hier 😁'},
+  {user:'Bob',c:'o',msg:'Ces cotes sont incroyables!'},
+  {user:'Riko',c:'',msg:'Faites confiance au système!'},
+  {user:'The Cat',c:'p',msg:'C\'est magique ici 😉'},
+];
+let chatIdx=0;
+function addAutoChat(){
+  const m = autoMsgs[chatIdx%autoMsgs.length]; chatIdx++;
+  const chatEl = document.getElementById('chatMessages');
+  const t = new Date().toLocaleTimeString('fr',{hour:'2-digit',minute:'2-digit'});
+  const div = document.createElement('div');
+  div.className='cmsg'; div.style.cssText='opacity:0;transform:translateY(8px);transition:all .3s';
+  div.innerHTML=`<div class="cu ${m.c}">${m.user} <span class="ct">${t}</span></div><div class="cbubble">${m.msg}</div>`;
+  chatEl.appendChild(div);
+  requestAnimationFrame(()=>{ div.style.opacity='1'; div.style.transform='translateY(0)'; });
+  chatEl.scrollTop=chatEl.scrollHeight;
+  while(chatEl.children.length>14) chatEl.removeChild(chatEl.firstChild);
+  // Update count
+  const c=document.getElementById('chatCount');
+  const n=parseInt(c.textContent.replace('– ',''))||200;
+  c.textContent=`– ${n+Math.floor(Math.random()*3)}`;
+}
+
+function sendChatMsg(){
+  if(!state.user){ toast('⚠️ Connectez-vous pour chatter','err'); return; }
+  const inp=document.getElementById('chatInput');
+  const msg=inp.value.trim();
+  if(!msg) return;
+  const chatEl=document.getElementById('chatMessages');
+  const t=new Date().toLocaleTimeString('fr',{hour:'2-digit',minute:'2-digit'});
+  const div=document.createElement('div');
+  div.className='cmsg';
+  div.innerHTML=`<div class="cu" style="color:var(--yellow)">${state.user.username} <span class="ct">${t}</span></div><div class="cbubble" style="border-color:var(--yellow)">${msg}</div>`;
+  chatEl.appendChild(div);
+  chatEl.scrollTop=chatEl.scrollHeight;
+  inp.value='';
+}
+
+// ============================================================
+// LIVE ODDS UPDATE
+// ============================================================
+function updateLiveOdds(){
+  liveMatches.forEach(m=>{
+    ['1','d','2'].forEach(type=>{
+      const el=document.getElementById(`ov-${m.id}-${type}`);
+      if(!el) return;
+      const cur=parseFloat(el.textContent);
+      const delta=(Math.random()-.5)*.12;
+      const nv=Math.max(1.01,cur+delta);
+      const changed=Math.abs(nv-cur)>.01;
+      if(changed){
+        el.textContent=nv.toFixed(2);
+        const up=nv>cur;
+        el.style.color=up?'var(--green)':'var(--red)';
+        el.style.transition='color .4s';
+        setTimeout(()=>{ el.style.color=''; },900);
+      }
+    });
+  });
+}
+
+// ============================================================
+// COUNTDOWN
+// ============================================================
+function startCountdown(){
+  const target=new Date(); target.setHours(target.getHours()+2); target.setMinutes(target.getMinutes()+15); target.setSeconds(target.getSeconds()+24);
+  function tick(){
+    const now=new Date(); const diff=target-now;
+    if(diff<=0){ clearInterval(state.countdownInterv); return; }
+    const d=Math.floor(diff/86400000);
+    const h=Math.floor((diff%86400000)/3600000);
+    const m=Math.floor((diff%3600000)/60000);
+    const s=Math.floor((diff%60000)/1000);
+    document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
+    document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+  }
+  tick();
+  state.countdownInterv=setInterval(tick,1000);
+}
+
+// ============================================================
+// HERO SLIDER
+// ============================================================
+const heroBgs=[
+  'linear-gradient(135deg,#0d2340,#0a3d62 40%,#1a1a2e)',
+  'linear-gradient(135deg,#1a1a0d,#3d3a0a 40%,#1a1a2e)',
+  'linear-gradient(135deg,#0d1a1a,#0a3d3d 40%,#1a2e1a)',
+];
+function heroSlide(n){
+  const dots=document.querySelectorAll('.dot');
+  dots[state.currentSlide].classList.remove('active');
+  state.currentSlide=n%heroBgs.length;
+  dots[state.currentSlide].classList.add('active');
+  document.getElementById('heroBanner').style.background=heroBgs[state.currentSlide];
+}
+function startHeroSlider(){
+  state.heroSlideInterv=setInterval(()=>heroSlide(state.currentSlide+1),4500);
+}
+
+// ============================================================
+// CARD ANIMATIONS
+// ============================================================
+function animateCards(){
+  const cards=document.querySelectorAll('.mcard,.upcard,.bcard');
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.style.opacity='1'; e.target.style.transform='translateY(0)';
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.1});
+  cards.forEach((c,i)=>{
+    c.style.cssText=`opacity:0;transform:translateY(14px);transition:opacity .4s ease ${i*.06}s,transform .4s ease ${i*.06}s`;
+    obs.observe(c);
+  });
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+let toastTimer;
+function toast(msg, type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast'+(type?' '+type:'');
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ============================================================
+// SIDEBAR ITEMS
+// ============================================================
+document.querySelectorAll('.sb-item').forEach(item=>{
+  item.addEventListener('click',function(){
+    document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded',()=>{
+  initMatches();
+  startCountdown();
+  startHeroSlider();
+  // Live odds
+  state.liveOddsInterv = setInterval(updateLiveOdds, 3500);
+  // Chat
+  state.chatInterv = setInterval(addAutoChat, 4800);
+  // Default betslip state
+  renderBetslip();
+  // Search
+  document.querySelector('.navsearch input').addEventListener('input', function(){
+    if(this.value.length>2) toast(`🔍 Recherche: "${this.value}"...`,'info');
+  });
+  // Keyboard shortcuts
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape'){
+      document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'));
+      closeDropdown();
+    }
+  });
+});
+</script>
 </body>
 </html>
